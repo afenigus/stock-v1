@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.ant-form-item {
+  padding: 0px !important;
+  margin: 10px !important;
+}
+.ant-table-cell {
+  padding: 8px !important;
+  border-radius: 2px !important;
+}
+.ant-table-row {
+  padding: 8px !important;
+  border-radius: 2px !important;
+}
+.ant-dropdown-trigger {
+  padding-left: 16px !important;
+  padding-top: 4px !important;
+  padding-right: 16px !important;
+  padding-bottom: 4px !important;
+}
+.ant-table-wrapper {
+  padding: 2px !important;
+  border-radius: 2px !important;
+}
+.mx-10 {
+  margin: 1rem !important;
+}
+.ant-layout-content {
+  padding-left: 16px !important;
+  padding-top: 0 !important;
+  padding-right: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+.otpinput {
+  border-bottom: 1px solid #d9d9d9 !important;
+  border-top: 0px solid #d9d9d9 !important;
+  border-left: 0px solid #d9d9d9 !important;
+  border-right: 0px solid #d9d9d9 !important;
+  width: 15px !important;
+  height: 29px !important;
+  /* border-radius: 5px 5px 0px 0px !important; */
+  margin-right: 2px !important;
+  margin-left: 2px !important;
+  outline: 1.5px solid transparent; /* Set a transparent outline initially */
+  transition: outline 0.3s ease; /* Add a transition effect to the outline property */
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center !important;
+  width: 2.5em !important; /* Increase the width to provide more space for the number */
+  /* text-align: center; */
+}
+.otpinput:focus {
+  /* Add your styles for the focused state here */
+  outline: 1.5px solid #3e95ff8d; /* Example: add a blue outline when focused */
+  border: 1px solid #3e95ff !important;
+  /* Add more styles as needed */
+}
+.otpinputerror {
+  /* border:  */
+  border-bottom: 1px solid #e93f33 !important;
+  border-top: 0px solid #d9d9d9 !important;
+  border-left: 0px solid #d9d9d9 !important;
+  border-right: 0px solid #d9d9d9 !important;
+  width: 15px !important;
+  height: 29px !important;
+  border-radius: 5px !important;
+  margin-right: 5px !important;
+  margin-left: 5px !important;
+  /* outline: 0.5px solid #e93f33; Set a transparent outline initially */
+  transition: outline 0.3s ease; /* Add a transition effect to the outline property */
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center !important;
+  width: 2.3em !important; /* Increase the width to provide more space for the number */
+  /* text-align: center; */
+}
+/* .PhoneInputInput,
+.PhoneInputCountry {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 5px 11px;
+  transition: border-color 0.3s ease;
+}
+
+/* Hover effect */
+/* .PhoneInputInput:hover,
+.PhoneInputCountry:hover {
+  border-color: #1890ff;
+} */
+
+/* Focus effect */
+/* .PhoneInputInput:focus,
+.PhoneInputCountry:focus {
+  border-color: #1890ff;
+  outline: 0;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}  */
+.newp input {
+  border: 1px solid #d9d9d9;
+  padding: 5px 11px;
+
+  border-radius: 6px;
+  padding: 5px 11px;
+  transition: border-color 0.3s ease;
+}
+.newp:hover {
+  border-color: #1890ff;
+}
+.newp:focus {
+  border-color: #1890ff;
+  outline: 0;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+.newp input:hover {
+  border-color: #1890ff;
+}
+.newp input:focus {
+  border-color: #1890ff;
+  outline: 0;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 5px 11px;
+  transition: border-color 0.3s ease;
+}
+.newp {
+  /* border: 1px solid #d9d9d9; */
+  border-radius: 6px;
+  padding: 5px 11px;
+  transition: border-color 0.3s ease;
+}
+/* .newp {
+  border-color: #1890ff;
+}
+.newp {
+  border-color: #1890ff;
+  outline: 0;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+} */
+.newpErr {
+  border-color: #ff1818;
+}

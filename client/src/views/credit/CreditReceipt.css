@@ -1,0 +1,12 @@
+.tag {
+  /* border: 1px solid #c24848 !important; */
+  /* padding: 5px 11px; */
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center !important;
+  height: 6rem !important;
+  font-family: "Times New Roman", Times, serif;
+}
+.ant-form-item-label{
+  height: 2 !important;
+}

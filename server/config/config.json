@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "postgres",
+    "password": "marshal2020",
+    "database": "stock v1",
+    "host": "localhost",
+    "dialect": "postgres"
+  },
+  "test": {
+    "username": "postgres",
+    "password": "marshal2020",
+    "database": "stock v1",
+    "host": "localhost",
+    "dialect": "postgres"
+  },
+  "production": {
+    "username": "postgres",
+    "password": "marshal2020",
+    "database": "stock v1",
+    "host": "localhost",
+    "dialect": "postgres"
+  }
+}
