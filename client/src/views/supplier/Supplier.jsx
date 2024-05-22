@@ -86,7 +86,7 @@ const Supplier = ({
               message: "please enter phone number",
             },
             {
-              min: 13,
+              min: 10,
               message: "please enter a valid phone number",
             },
             {
@@ -94,7 +94,8 @@ const Supplier = ({
               message: "please enter a valid phone number",
             },
           ]}>
-          <PhoneInput
+          <Input placeholder="Enter phone number"/>
+          {/* <PhoneInput
             placeholder="Enter phone number"
             value={phoneOne}
             countries={["ET"]}
@@ -109,7 +110,7 @@ const Supplier = ({
             focusInputOnCountrySelection
             // initialValueFormat="national"
             onChange={(value) => setPhoneOne(value)}
-          />
+          /> */}
         </Form.Item>
         <Form.Item name="email" label="Email">
           <Input type="email" placeholder="email" />

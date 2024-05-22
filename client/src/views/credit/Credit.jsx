@@ -382,7 +382,7 @@ const Credit = ({
           <Button htmlType="submit" className="mr-5">
             Submit
           </Button>
-          <Button onClick={() => setCashAddView(false)}>Close</Button>
+          <Button onClick={() => setCreditAddView(false)}>Close</Button>
         </Form.Item>
       </Form>
     </div>

@@ -18,7 +18,7 @@ const CashRecieptTemplate = (cashData, checked) => {
 
             <tr class="data">
                 <td>${index + 1}</td>
-                <td>${item?.Item?.name}</td>
+                <td>${item?.Item?.name + " "+ item?.Item?.model}</td>
                 <td>${item?.Item?.uom}</td>
                 <td>${Number(item?.quantity).formatNum()}</td>
                 <td style="text-align: right;">${Number(item?.unitPrice)
