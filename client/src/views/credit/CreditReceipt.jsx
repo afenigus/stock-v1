@@ -36,7 +36,7 @@ const [form] = useForm();
       title: "Item name",
       dataIndex: "name",
       key: "Names",
-      render: (_, record) => record?.Item.name + "/" + record?.Item.model,
+      render: (_, record) => record?.Item.name + " " + record?.Item.model,
     },
     {
       title: "UOM",
