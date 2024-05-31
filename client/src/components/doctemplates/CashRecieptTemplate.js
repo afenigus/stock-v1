@@ -1,14 +1,15 @@
 import React from "react";
 import handlePrint from "../common/Print";
 import numberToWords from "number-to-words";
+import numeral from "numeral";
 
 const CashRecieptTemplate = (cashData, checked) => {
   console.log(cashData, "recieved casaahajggfaysjgfjasgfjas");
   let subTotal = cashData
-    .map((item) => Number(item.unitPrice) * Number(item.quantity))
+    .map((item) => Number(item.unitPrice) * Number(item.quantity)/1.15)
     .reduce((total, num) => num + total, 0);
   let vat = subTotal * 0.15;
-  let grandTotal = subTotal + vat;
+  let grandTotal = subTotal*1.15;
   const cashSoldItemList =
     cashData.length !== 0
       ? cashData
@@ -21,14 +22,9 @@ const CashRecieptTemplate = (cashData, checked) => {
                 <td>${item?.Item?.name + " "+ item?.Item?.model}</td>
                 <td>${item?.Item?.uom}</td>
                 <td>${Number(item?.quantity).formatNum()}</td>
-                <td style="text-align: right;">${Number(item?.unitPrice)
-                  .truncateNum()
-                  .formatNum()}</td>
-                <td style="text-align: right;">${(
-                  Number(item?.unitPrice) * Number(item?.quantity)
-                )
-                  .truncateNum()
-                  .formatNum()}</td>
+                <td style="text-align: right;">${numeral(Number(item?.unitPrice/1.15)
+                  .formatNum()).format("0,0.00")}</td>
+                <td style="text-align: right;">${numeral(Number(item?.unitPrice/1.15 * item?.quantity).formatNum()).format("0,0.00")}</td>
             </tr>
 
             `
@@ -260,21 +256,18 @@ const CashRecieptTemplate = (cashData, checked) => {
 
             
             <td colspan="1" style="text-align: right; font-weight:700;">Sub Amount</td>
-            <td style="text-align: right; font-weight:700;">${subTotal
-              .truncateNum()
-              .formatNum()}</td>
+            <td style="text-align: right; font-weight:700;">${numeral(subTotal)
+              .format("0,0.00")}</td>
           </tr>
         <tr>
             <td colspan="1" style="text-align: right; font-weight:700;">VAT(15%)</td>
-            <td style="text-align: right; font-weight:700;">${vat
-              .truncateNum()
-              .formatNum()}</td>
+            <td style="text-align: right; font-weight:700;">${numeral(vat)
+              .format("0,0.00")}</td>
           </tr>
           <tr>
             <td colspan="1" style="text-align: right; font-weight:700;">Total Amount</td>
-            <td style="text-align: right; font-weight:700;">${grandTotal
-              .truncateNum()
-              .formatNum()}</td>
+            <td style="text-align: right; font-weight:700;">${numeral(grandTotal)
+              .format("0,0.00")}</td>
           </tr>
      
        </table>

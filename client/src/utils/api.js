@@ -5,7 +5,7 @@ const handleErrorResponse = (errorMessage) => {
   message.error(errorMessage);
 }
 const api = axios.create({
-  baseURL: "http://192.168.1.4:8000/",
+  baseURL: "http://localhost:8000/",
 })
 
 api.interceptors.response.use(

@@ -1,0 +1,18 @@
+import React from "react";
+import Export from "../common/Export";
+import numeral from "numeral";
+
+const SaleSummaryTemplates = (data, fileName) => {
+  console.log(data[0].sum, "summary template");
+  const formattedData = data.map((data) => ({
+    Date: data.date.slice(0, 10).split("-").reverse().join("/"),
+    "R.F. Number": data.referenceNumber,
+    "F.S. Number": data.fsNumber,
+    "Customer Name": data.fullName,
+    "Sub Total": numeral(data.sum).format("0,0.00"),
+  }));
+
+  return Export(formattedData, "Sale.xlsx");
+}
+
+export default SaleSummaryTemplates;

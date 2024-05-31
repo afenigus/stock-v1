@@ -5,11 +5,14 @@ const {
   updateCash,
   createCash,
   deleteCash,
+  getsales,
 } = require("../controller/CashControllers");
 
 const router = express.Router();
 
 router.route("/").get(getCashs).post(createCash);
+router.route("/sale-summary").get(getsales);
+
 router
   .route("/:id")
   .get(getCash)

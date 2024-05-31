@@ -364,7 +364,7 @@ const Cash = ({ setCashAddView, storeCash, setStoreCash, searchData }) => {
                 <Option key={"Fitsum Kebede"} value={"Fitsum Kebede"}>
                   {"Fitsum Kebede"}
                 </Option>
-                <Option key={"Beti"} value={"Beti"}>
+                <Option key={"Betelhem Derissa"} value={"Betelhem Derissa"}>
                   {"Betelhem Derissa"}
                 </Option>
               </Select>

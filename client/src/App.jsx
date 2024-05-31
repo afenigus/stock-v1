@@ -10,6 +10,7 @@ import CashReceipt from "./views/cash/CashReceipt.jsx";
 import CreditSale from "./views/credit/CreditList.jsx";
 import CreditReceipt from "./views/credit/CreditReceipt.jsx";
 import Payment from "./views/payment/PaymentList.jsx";
+import SaleSummery from "./views/summery/SaleSummery.jsx"
 import Contact from "./views/contact/Contact.jsx";
 import LoginPage from "./views/auth/Login.jsx";
 
@@ -110,6 +111,14 @@ function App() {
             <SideBar>
               <Payment />
             </SideBar>
+          }
+        />
+        <Route
+          path="/summery"
+          element={
+            <SideBar>
+              <SaleSummery/>
+            </SideBar> 
           }
         />
         <Route

@@ -1,6 +1,43 @@
-const { Cash, Item, Customer } = require("../models");
+const { Cash, Item, Customer, sequelize } = require("../models");
 const catchAsync = require("../utils/catchAsync");
-const { Op } = require("sequelize");
+const { Op, QueryTypes} = require("sequelize");
+
+exports.getsales = catchAsync(async (req, res) => {
+  const { from, to } = req.query;
+  const fromDate = new Date(from);
+  const toDate = new Date(to);
+  if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
+    return res.status(400).send("Invalid date format");
+  }
+  const query = `
+  SELECT
+  "referenceNumber","fsNumber",date,"fullName",SUM((quantity*"unitPrice")/1.15)
+FROM (
+  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice" FROM "Cash"
+  join "Customers" as c on c.id = "Cash"."CustomerId" 
+
+  UNION ALL
+  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice"  FROM "Credits"
+  join "Customers" as c on c.id = "Credits"."CustomerId" 
+
+) AS combined
+WHERE date BETWEEN :from and  :to
+GROUP by "referenceNumber","fsNumber",date ,"fullName"
+;
+  ;
+  `;
+
+  const results = await sequelize.query(query, {
+    replacements: { from: fromDate, to: toDate },
+    type: QueryTypes.SELECT,
+  });
+
+  console.log("|||||||", results);
+  res.status(201).json({
+    status: "success",
+    data: results,
+  })
+})
 
 exports.createCash = catchAsync(async (req, res) => {
   console.log(req.body);
@@ -37,7 +74,7 @@ exports.getCashs = catchAsync(async (req, res) => {
 
   let cashs = await Cash.findAll({
     include: [{ model: Item }, { model: Customer }],
-    order: [["date", "DESC"]],
+    order: [["referenceNumber", "DESC"]],
 
     // limit: limit2,
     // offset: offset,
@@ -45,7 +82,7 @@ exports.getCashs = catchAsync(async (req, res) => {
   if (report) {
     cashs = await Cash.findAll({
       include: [{ model: Item }, { model: Customer }],
-      order: [["date", "DESC"]],
+      order: [["referenceNumber", "DESC"]],
 
       where: {
         referenceNumber: referenceNumber,
@@ -64,8 +101,8 @@ exports.getCashs = catchAsync(async (req, res) => {
         // date: {
         //   [Op.between]: [fromDate, toDate],
         // },
-      },
-    });
+      }
+    })
   }
   res.status(200).json({
     status: "success",

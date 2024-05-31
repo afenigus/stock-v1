@@ -82,6 +82,13 @@ const SideBar = (props) => {
       content: "<Payment />",
     },
     {
+      key: "saleSummery",
+      label: "SaleSummery",
+      icon: <AppstoreOutlined />,
+      path: "/saleSummery",
+      content: "<saleSummery />",
+    },
+    {
       key: "contact",
       label: "Contact",
       icon: <ContactsOutlined />,
@@ -126,6 +133,7 @@ const SideBar = (props) => {
       getItem("Cash Receipt", "/cash/cashReceipt", <FileDoneOutlined />),
       getItem("Credit Receipt", "/credit/creditReceipt", <FileDoneOutlined />),
     ]),
+    getItem("Sale Summery", "/summery", <AppstoreOutlined />),
     getItem("Contact", "/contact", <ContactsOutlined />),
     role === "admin" && getItem("User", "/user", <UserOutlined />),
 
@@ -243,7 +251,7 @@ const SideBar = (props) => {
         </Content>
       </Layout>
     </Layout>
-  );
-};
+  )
+}
 
 export default SideBar;
