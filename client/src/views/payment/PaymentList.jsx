@@ -53,6 +53,7 @@ const PaymentList = () => {
           remainingPayment:item.remainingPayment,
           crediterreference:
             item.Credit.referenceNumber + " - " +
+            // item.Credit.Customer?.fullName + " - " +
             item.Credit.Item.name + "/" +
             item.Credit.Item.model,
         }))
@@ -177,6 +178,7 @@ const PaymentList = () => {
         <Modal
           title="Add Payment"
           footer={null}
+          width={560}
           open={paymentAddView}
           onCancel={() => setPaymentAddView(false)}>
           <Payment

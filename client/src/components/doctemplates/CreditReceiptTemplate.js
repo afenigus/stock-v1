@@ -5,7 +5,7 @@ import numberToWords from "number-to-words";
 const CreditReceiptTemplate = (creditData, checked) => {
   console.log(creditData, "recieved casaahajggfaysjgfjasgfjas");
   let subTotal = creditData
-    .map((item) => Number(item.unitPrice) * Number(item.quantity)/1.15)
+    .map((item) => Number(item.unitPrice) * Number(item.quantity))
     .reduce((total, num) => num + total, 0);
   let vat = subTotal * 0.15;
   let grandTotal = subTotal + vat;
@@ -21,11 +21,11 @@ const CreditReceiptTemplate = (creditData, checked) => {
                 <td>${item?.Item?.name + " "+ item?.Item?.model}</td>
                 <td>${item?.Item?.uom}</td>
                 <td>${Number(item?.quantity).formatNum()}</td>
-                <td style="text-align: right;">${Number(item?.unitPrice/1.15)
+                <td style="text-align: right;">${Number(item?.unitPrice)
                   .truncateNum()
                   .formatNum()}</td>
                 <td style="text-align: right;">${(
-                  Number(item?.unitPrice/1.15) * Number(item?.quantity)
+                  Number(item?.unitPrice) * Number(item?.quantity)
                 )
                   .truncateNum()
                   .formatNum()}</td>

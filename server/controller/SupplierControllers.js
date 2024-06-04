@@ -26,7 +26,7 @@ exports.createSupplier = catchAsync(async (req, res) => {
     const offset = (page2 - 1) * limit || 0;
   
     const suppliers = await Supplier.findAll({
-      order: [["createdAt", "DESC"]],
+      order: [["firstName", "DESC"]],
       // limit: limit2,
       // offset: offset,
     });

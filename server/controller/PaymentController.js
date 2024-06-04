@@ -85,7 +85,7 @@ exports.getPayments = catchAsync(async (req, res) => {
           },
           "$Credit.referenceNumber$": referenceNumber, // Filter payments by associated Credit's referenceNumber
         },
-        order: [["createdAt", "DESC"]],
+        order: [["referenceNumber", "DESC"]],
       });
     } else {
       // Find all payments
@@ -97,7 +97,7 @@ exports.getPayments = catchAsync(async (req, res) => {
             include: { model: Item },
           },
         ],
-        order: [["createdAt", "DESC"]],
+        order: [["referenceNumber", "DESC"]],
         where: whereCondition,
         limit: +limit,
         offset: +offset,

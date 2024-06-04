@@ -15,10 +15,11 @@ exports.createPurchase = catchAsync(async (req, res) => {
   item.totalPrice =(Number( req.body.unitPrice) *Number( req.body.quantity)) + Number(item.totalPrice)
 
 
-  await item.save()
+  
 
   const purchase = await Purchase.create(req.body);
-
+  
+  await item.save()
   res.status(201).json({
     status: "success",
     data: purchase,
@@ -54,7 +55,7 @@ exports.getPurchases = catchAsync(async (req, res) => {
   }
   const purchases = await Purchase.findAll({
     include: [{ model:Item },{model:Supplier}],
-    order: [["createdAt", "DESC"]],
+    order: [["referenceNumber", "DESC"]],
     where: whereCondition,
     // limit: limit2,
     // offset: offset,

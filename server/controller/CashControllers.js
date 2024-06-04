@@ -11,7 +11,7 @@ exports.getsales = catchAsync(async (req, res) => {
   }
   const query = `
   SELECT
-  "referenceNumber","fsNumber",date,"fullName",SUM((quantity*"unitPrice")/1.15)
+  "referenceNumber","fsNumber",date,"fullName",SUM((quantity*"unitPrice"))
 FROM (
   SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice" FROM "Cash"
   join "Customers" as c on c.id = "Cash"."CustomerId" 

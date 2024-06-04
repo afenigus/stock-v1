@@ -47,7 +47,7 @@ exports.getCredits = catchAsync(async (req, res) => {
 
   let credits = await Credit.findAll({
     include: [{ model: Item }, { model: Customer }],
-    order: [["date", "DESC"]],
+    order: [["referenceNumber", "DESC"]],
     where: {},
     // limit: limit2,
     // offset: offset,
@@ -56,7 +56,7 @@ exports.getCredits = catchAsync(async (req, res) => {
   if (report){
     credits = await Credit.findAll({
       include: [{ model: Item }, { model: Customer }],
-      order: [["date", "DESC"]],
+      order: [["referenceNumber", "DESC"]],
       where: {
         referenceNumber:referenceNumber,
         // date: {

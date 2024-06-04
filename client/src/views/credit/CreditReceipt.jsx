@@ -53,14 +53,14 @@ const [form] = useForm();
       title: "Unit price",
       dataIndex: "unitPrice",
       key: "unitPrice",
-      render: (_, record) => numeral(Number(record?.unitPrice /1.15).truncateNum()).format("0,0.00"),
+      render: (_, record) => numeral(Number(record?.unitPrice)).format("0,0.00"),
     },
     {
       title: "Total",
       dataIndex: "total",
       key: "total",
       render: (_, record) =>
-        numeral( Number(record?.quantity * Number(record?.unitPrice)/1.15).truncateNum()).format("0,0.00"),
+        numeral( Number(record?.quantity * Number(record?.unitPrice))).format("0,0.00"),
     },
   ];
   const recieptHandler = async (values) => {
@@ -84,12 +84,12 @@ const [form] = useForm();
   }, [recieptData]);
   console.log(totalAmount, "toatl maounkjfaeiufjauiwfuijawjio");
   let subTotal = recieptData
-    .map((item) => Number(item.unitPrice) * Number(item.quantity)/1.15)
+    .map((item) => Number(item.unitPrice) * Number(item.quantity))
     .reduce((total, num) => num + total, 0);
   // let vat = subTotal * 0.15;
   // let grandTotal = subTotal + vat;
   let grandTotal = subTotal * 1.15;
-  let vat = grandTotal - subTotal;
+  let vat =  grandTotal - subTotal;
   useEffect(() => {
     console.log(subTotal, "sub total");
     setSubAmount(subTotal);
@@ -282,13 +282,13 @@ const [form] = useForm();
                     <div className="flex justify-between">
                       <span className="font-bold text-xs">Sub Total:</span>
                       <span className="text-xs">
-                        {numeral(Number(subAmount).truncateNum()).format("0,0.00")}
+                        {numeral(Number(subAmount)).format("0,0.00")}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="font-bold text-xs">VAT (15%):</span>
                       <span className="text-xs">
-                        {numeral(Number(valueAddedTax).truncateNum()).format("0,0.00")}
+                        {numeral(Number(valueAddedTax)).format("0,0.00")}
                       </span>
                     </div>
                     <div className="flex justify-between">
@@ -296,7 +296,7 @@ const [form] = useForm();
                         Total Amount:
                       </span>
                       <span className="text-xs">
-                        {numeral(Number(totalAmount).truncateNum()).format("0,0.00")}
+                        {numeral(Number(totalAmount)).format("0,0.00")}
                       </span>
                     </div>
                   </div>

@@ -47,12 +47,7 @@ const Payment = ({
       date: dayjs(paymentDate).format("YYYY-MM-DD"),
       CreditId: selectedCredit.id,
     };
-    console.log(Payments, "Payments======");
-
-    // console.log(
-    //   formattedValues,
-    //   "formatte values&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$$$$$$$$$$$$$$$$$$$$$$$$$"
-    // );
+    console.log(Payments, "Payments======")
     api
       .post("payment", Payments)
       .then((response) => {
@@ -211,7 +206,7 @@ const Payment = ({
           </div>
         </div>
         <div className="flex flex-wrap w-full boder-2 boder-red-700 justify-center borer borer-red-900">
-          <div className="w-full md:w-1/2  borer borer-purple-900">
+          <div className="w-full borer borer-purple-900">
             <Form.Item
               name="crediterreference"
               label="Crediter References"
@@ -239,7 +234,7 @@ const Payment = ({
                   <Option key={credit.id} value={JSON.stringify(credit)}>
                      {
                       credit.referenceNumber + " - " +
-                      // credit.Customer.fullName +"-" +
+                      credit.Customer.fullName +"-" +
                       credit.Item.name + "/" +
                       credit.Item.model
                     }
@@ -250,14 +245,7 @@ const Payment = ({
              </Select>
             </Form.Item> 
           </div>
-          <div className="w-full md:w-1/2  borer borer-purple-900">
-            <Form.Item
-              name="fsNumber"
-              label="F.S. Number"
-             >
-              <Input type="text" placeholder="f.s. number" />
-            </Form.Item>         
-          </div>
+         
         </div>
           <p className="pl-4">
            remaining Amount:
@@ -279,7 +267,12 @@ const Payment = ({
             </Form.Item>
           </div>
           <div className="w-full md:w-1/2  borer borer-purple-900">
-                      
+            <Form.Item
+              name="fsNumber"
+              label="F.S. Number"
+             >
+              <Input type="text" placeholder="f.s. number" />
+            </Form.Item>         
           </div>
         </div> 
         

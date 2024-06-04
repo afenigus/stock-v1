@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Button, DatePicker, Form, Table, message } from "antd";
+import { Button, Card, DatePicker, Form, Table, message } from "antd";
 import { useForm } from "antd/es/form/Form";
 import dayjs from "dayjs";
 import api from "../../utils/api";
@@ -29,29 +29,29 @@ const SaleSummery = () => {
     {
       title: "Date",
       dataIndex: "date",
-      key: "salesdater",
+      key: "salesdaters",
       render: (_, record) =>
         record.date.slice(0, 10).split("-").reverse().join("/"),
     },
     {
       title: "R.F. Number",
       dataIndex: "referenceNumber",
-      key: "refNumberr",
+      key: "refNumberrs",
     },
     {
       title: "F.S. Number",
       dataIndex: "fsNumber",
-      key: "fsNumberr",
+      key: "fsNumberrs",
     },
     {
       title: "Customer Name",
       dataIndex: "fullName",
-      key: "fullnamer",
+      key: "fullnamers",
     },
     {
       title: "Sub Total",
       dataIndex: "sum",
-      key: "sum",
+      key: "sums",
       render: (_, record) => numeral(record.sum).format("0,0.00"),
     },
   ];
@@ -67,10 +67,10 @@ const SaleSummery = () => {
     setRecieptData(response?.data?.data);
     setLoading(false);
 
-    console.log(response, "response dalkwjdlkawlkd");
+    console.log(response, "response from sale summery");
   };
   useEffect(() => {
-    console.log(recieptData, "reciept data");
+    console.log(recieptData, "reciept data from sale summery");
   }, [recieptData]);
   const handlePaginationChange = (page, pageSize) => {
     setPagination({ ...pagination, current: page, pageSize });
@@ -149,6 +149,36 @@ const SaleSummery = () => {
               columns={columns}
             />
           </div>
+          <div>
+                <Card title="" className="w-">
+                  <div className="flex flex-row gap-2">
+                    <div className=" ">
+                      <span className="font-bold text-xs mr-2">Total Cash:</span>
+                      <span className="text-xs">
+                        {numeral(Number("Total Cash")).format("0,0.00")}
+                      </span>
+                    </div>
+                    <div className=" ">
+                      <span className="font-bold text-xs mr-2">Credit:</span>
+                      <span className="text-xs">
+                         {numeral(Number("Credit")).format("0,0.00")}
+                      </span>
+                    </div>
+                    <div className=" ">
+                      <span className="font-bold text-xs mr-2">bank payed:</span>
+                      <span className="text-xs">
+                          {numeral(Number("bank payed")).format("0,0.00")}
+                      </span>
+                    </div>
+                    <div className=" ">
+                      <span className="font-bold text-xs mr-2">Cash on hand:</span>
+                      <span className="text-xs">
+                          {numeral(Number("Cash on hand")).format("0,0.00")}
+                        </span>
+                    </div>               
+                  </div>
+                </Card>
+            </div>
         </div>
       </div>
     </div>

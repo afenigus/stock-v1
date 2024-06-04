@@ -11,7 +11,7 @@ const PurchaseTemplates = (data, fileName) => {
     "Date Added": data.date.slice(0, 10).split("-").reverse().join("/"),
     "Reference Number": data.referenceNumber,
     "Supplier Name": data.firstName,
-    "Purchased Item": data.Item.name,
+    "Purchased Item": data.Item.name + "/"+ data.Item.model,
     Quantity: data.quantity,
     "Unit Price": numeral(data.unitPrice).format('0,0.00'),
     "Total Cost": numeral(data.quantity*data.unitPrice).format('0,0.00'),
