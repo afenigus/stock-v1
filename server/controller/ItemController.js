@@ -67,7 +67,7 @@ exports.getItems = catchAsync(async (req, res) => {
   }
   const items = await Item.findAll({
     where: whereCondition, // Apply the WHERE clause based on the search condition
-    order: [["name", "DESC"]],
+    order: [["name", "ASC"]],
     // limit: limit2,
     // offset: offset,
   });

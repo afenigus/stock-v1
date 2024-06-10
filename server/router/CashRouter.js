@@ -11,7 +11,7 @@ const {
 const router = express.Router();
 
 router.route("/").get(getCashs).post(createCash);
-router.route("/sale-summary").get(getsales);
+router.route("/sale-summery").get(getsales);
 
 router
   .route("/:id")

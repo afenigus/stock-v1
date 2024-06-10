@@ -9,7 +9,9 @@ const SaleSummaryTemplates = (data, fileName) => {
     "R.F. Number": data.referenceNumber,
     "F.S. Number": data.fsNumber,
     "Customer Name": data.fullName,
-    "Sub Total": numeral(data.sum).format("0,0.00"),
+    "Sub Total": Number(data.sum),
+    "VAT(15%)": Number(data.sum * 0.15),
+    "Total Amount": Number(data.sum * 1.15),
   }));
 
   return Export(formattedData, "Sale.xlsx");

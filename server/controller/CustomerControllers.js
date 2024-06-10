@@ -47,7 +47,7 @@ exports.getCustomers = catchAsync(async (req, res) => {
   const customers = await Customer.findAll({
     where: whereCondition, // Apply the WHERE clause based on the search condition
 
-    order: [["fullName", "DESC"]],
+    order: [["fullName", "ASC"]],
     // limit: limit2,
     // offset: offset,
   });
