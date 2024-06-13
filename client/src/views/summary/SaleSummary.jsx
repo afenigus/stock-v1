@@ -1,20 +1,26 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Button, Card,DatePicker, Form, Table, message } from "antd";
+import { Button, Card, DatePicker, Form, Table, message } from "antd";
 import { useForm } from "antd/es/form/Form";
 import dayjs from "dayjs";
 import api from "../../utils/api";
 import numeral from "numeral";
-import SaleSummaryTemplates from "../../components/doctemplates/SaleSummeryTamplete";
+import SaleSummaryTemplates from "../../components/doctemplates/SaleSummaryTamplete";
 import SaleSummaryRecieptTemplate from "../../components/doctemplates/SaleSummaryRecieptTemplate";
 
-const SaleSummery = () => {
+const SaleSummary = () => {
   const [form] = useForm();
   const [recieptData, setRecieptData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [payment, setPayment] = useState();
+  const [fullData, setFullData] = useState();
+  const [paymentWithOutfs, setPaymentWithOutfs] = useState();
+  const [totalCash, setTotalCash] = useState();
+  const [cashWithOutfs, setCashWithOutfs] = useState();
+  const [creditWithOutfs, setCreditWithOutfs] = useState();
   const dateFormat = "DD/MM/YYYY";
   const inputRef = useRef();
   const [isInputFocused, setIsInputFocused] = useState(false);
-  const [subTotal , setSubTotal ] = useState(0);
+  const [subTotal, setSubTotal] = useState(0);
   const [bankDeposit, setBankDeposit] = useState(0);
   const role = localStorage.getItem("role");
   const [checked, setChecked] = useState(false);
@@ -80,9 +86,15 @@ const SaleSummery = () => {
     const toDate = dayjs(values.toDate).format("YYYY-MM-DD");
 
     const response = await api.get(
-      `/cash/sale-summery?from=${fromDate}&to=${toDate}`
+      `/cash/sale-summary?from=${fromDate}&to=${toDate}`
     );
     setRecieptData(response?.data?.data);
+    setFullData(response?.data);
+    setPayment(response?.data?.data2[0].sum);
+    setPaymentWithOutfs(response?.data?.data3[0].sum);
+    setTotalCash(response?.data?.data4[0].sum);
+    setCashWithOutfs(response?.data?.data5[0].sum);
+    setCreditWithOutfs(response?.data?.data6[0].sum);
     const subTotal = response?.data?.data
       ?.map((data) => Number(data.sum))
       .reduce((total, accum) => Number(total) + Number(accum), 0);
@@ -90,10 +102,11 @@ const SaleSummery = () => {
       .filter((data) => data.fsNumber !== null && data.fsNumber !== "")
       .map((data) => Number(data.sum))
       .reduce((total, accum) => Number(total) + Number(accum), 0);
-    
+
     setBankDeposit(subBankDeposit);
-    console.log(subTotal .truncateNum(), "subTotal ..............");
-    setSubTotal (subTotal .truncateNum());
+    console.log(subTotal.truncateNum(), "subTotal ..............");
+    console.log(cashWithOutfs*1.15 , "cashotal ..............");
+    setSubTotal(subTotal.truncateNum());
     setLoading(false);
 
     console.log(response, "response dalkwjdlkawlkd");
@@ -113,7 +126,7 @@ const SaleSummery = () => {
     SaleSummaryTemplates(data);
   };
   const handlePrint = () => {
-    SaleSummaryRecieptTemplate(recieptData, checked);
+    SaleSummaryRecieptTemplate(recieptData, checked,fullData);
   };
   return (
     <div>
@@ -192,7 +205,7 @@ const SaleSummery = () => {
             </div>
           </div>
           <h1 className=" flex justify-center pl-5 text-base underline m-4">
-            SALES SUMMARY ATTACHMENT
+            SALES SUMMARY 
           </h1>
           <div className="bg-white flex flex-col rounde shadow- p-0 pt-0 max-w-[50rem] mx-auto mt-1">
             <div>
@@ -210,42 +223,58 @@ const SaleSummery = () => {
           </div>
           <div>
             <Card title="" className="w-">
-              <div className="flex flex-row gap-2">
-                <div className=" ">
-                  <span className="font-bold text-xs mr-2">Total Sales:</span>
-                  <span className="text-xs">
-                    {numeral(Number(subTotal ) * 1.15 ).format("0,0.00")}
-                  </span>
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-row gap-2 justify-between">
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Total Sales:</span>
+                    <span className="text-xs">
+                      {numeral(Number(subTotal) * 1.15).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">VAT Payable:</span>
+                    <span className="text-xs">
+                      {numeral(Number(totalCash * 0.15) - Number(cashWithOutfs * 0.15) + Number(payment)).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Tot.Sale(b/r15%) :</span>
+                    <span className="text-xs">
+                      {numeral(Number(subTotal)).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Total Cash Sales: </span>
+                    <span className="text-xs">
+                      {numeral(Number(totalCash) * 1.15).format("0,0.00")}
+                    </span>
+                  </div>
                 </div>
-                <div className=" ">
-                  <span className="font-bold text-xs mr-2">VAT Payable:</span>
-                  <span className="text-xs">
-                    {numeral(Number(bankDeposit ) * 0.15).format("0,0.00")}
-                  </span>
-                </div>
-                <div className=" ">
-                  <span className="font-bold text-xs mr-2">Sub Total:</span>
-                  <span className="text-xs">
-                    {numeral(Number(subTotal )).format("0,0.00")}
-                  </span>
-                </div>
-                <div className=" ">
-                  <span className="font-bold text-xs mr-2">Credit Recieved:</span>
-                  <span className="text-xs">
-                    {numeral(Number("Credit Recieved")).format("0,0.00")}
-                  </span>
-                </div>
-                <div className=" ">
-                  <span className="font-bold text-xs mr-2">Bank Deposit:</span>
-                  <span className="text-xs">
-                    {numeral(Number(bankDeposit) * 1.15).format("0,0.00")}
-                  </span>
-                </div>
-                <div className=" ">
-                  <span className="font-bold text-xs mr-2">Cash On Hand:</span>
-                  <span className="text-xs">
-                    {numeral(Number("Cash on hand")).format("0,0.00")}
-                  </span>
+                <div className="flex flex-row gap-2 justify-between">
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Cash On Hand:</span>
+                    <span className="text-xs">
+                      {numeral(Number(cashWithOutfs * 1.15) + Number(paymentWithOutfs)).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Bank Deposit:</span>
+                    <span className="text-xs">
+                      {numeral(Number(totalCash * 1.15) - Number(cashWithOutfs * 1.15) + Number(payment)).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Credit Recieved</span>
+                    <span className="text-xs">
+                      {numeral(Number(payment) + Number(paymentWithOutfs)).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Total Credit Sales:</span>
+                    <span className="text-xs">
+                      {numeral((Number(subTotal) - Number(totalCash)) * 1.15).format("0,0.00")}
+                    </span>
+                  </div>
                 </div>
               </div>
             </Card>
@@ -256,4 +285,4 @@ const SaleSummery = () => {
   )
 }
 
-export default SaleSummery;
+export default SaleSummary;

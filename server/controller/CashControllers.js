@@ -22,22 +22,72 @@ FROM (
 
 ) AS combined
 WHERE date BETWEEN :from and  :to
-GROUP by "referenceNumber","fsNumber",date ,"fullName"
-;
-  ;
+GROUP by "referenceNumber","fsNumber",date ,"fullName";
+
   `;
 
+  const query2 = `
+ SELECT sum("paymentAmount") from "Payments"
+ WHERE ("fsNumber" != '' or  "fsNumber" != null) and date BETWEEN :from and  :to;
+ 
+  `;
+  const query3 = `
+ SELECT sum("paymentAmount") from "Payments"
+ WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
+ 
+  `;
+    const query4 = `
+SELECT sum("unitPrice"*quantity) from "Cash"
+WHERE date BETWEEN :from and  :to;
+
+  `
+  const query5 = `
+SELECT sum("unitPrice"*quantity) from "Cash"
+WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
+
+  `;
+;
+  const query6 = `
+SELECT sum("unitPrice"*quantity) from "Credits"
+WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
+
+  `;
   const results = await sequelize.query(query, {
     replacements: { from: fromDate, to: toDate },
     type: QueryTypes.SELECT,
   });
 
+  const results2 = await sequelize.query(query2, {
+    replacements: { from: fromDate, to: toDate },
+    type: QueryTypes.SELECT,
+  });
+  const result3 = await sequelize.query(query3, {
+    replacements: { from: fromDate, to: toDate },
+    type: QueryTypes.SELECT,
+  });
+  const result4 = await sequelize.query(query4, {
+    replacements: { from: fromDate, to: toDate },
+    type: QueryTypes.SELECT,
+  });
+  const result5 = await sequelize.query(query5, {
+    replacements: { from: fromDate, to: toDate },
+    type: QueryTypes.SELECT,
+  });
+  const result6 = await sequelize.query(query6, {
+    replacements: { from: fromDate, to: toDate },
+    type: QueryTypes.SELECT,
+  });
   console.log("|||||||", results);
   res.status(201).json({
     status: "success",
     data: results,
-  })
-})
+    data2: results2,
+    data3: result3,
+    data4: result4,
+    data5: result5,
+    data6: result6,
+  });
+});
 
 exports.createCash = catchAsync(async (req, res) => {
   console.log(req.body);

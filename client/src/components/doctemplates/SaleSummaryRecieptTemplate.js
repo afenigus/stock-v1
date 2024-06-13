@@ -2,20 +2,41 @@ import React from "react";
 import handlePrint from "../common/Print";
 import numeral from "numeral";
 
-const SaleSummaryRecieptTemplate = (cashData, checked) => {
+const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
   console.log(cashData, "recieved casaahajggfaysjgfjasgfjas");
+  console.log(fullData, "recieved fulldata  casaahajggfaysjgfjasgfjas");
   let subTotal = cashData
     ?.map((data) => Number(data.sum))
     .reduce((total, accum) => Number(total) + Number(accum), 0);
-   const subBankDeposit = cashData
-      .filter((data) => data.fsNumber !== null && data.fsNumber !== "")
-      .map((data) => Number(data.sum))
-    .reduce((total, accum) => Number(total) + Number(accum), 0);
-  console.log(subBankDeposit, "recieved subBankDeposit   ////////============////////==========//////");
-  
-  let vat = subBankDeposit * 0.15;
-  let bankDeposit= subBankDeposit * 1.15;
-  let grandTotal = subTotal * 1.15;
+  //  const subBankDeposit = cashData
+  //     .filter((data) => data.fsNumber !== null && data.fsNumber !== "")
+  //     .map((data) => Number(data.sum))
+  //   .reduce((total, accum) => Number(total) + Number(accum), 0);
+  // console.log(subBankDeposit, "recieved subBankDeposit   ////////============////////==========//////");
+  const payment = fullData.data2
+    ?.map((data2) => Number(data2.sum))
+    .reduce((total2, accum) => Number(total2) + Number(accum), 0);
+  let paymentWithOutfs = fullData.data3
+    ?.map((data3) => Number(data3.sum))
+    .reduce((total3, accum) => Number(total3) + Number(accum), 0);
+  const totalCash = fullData.data4
+    ?.map((data4) => Number(data4.sum))
+    .reduce((total4, accum) => Number(total4) + Number(accum), 0);
+  let cashWithOutfs = fullData.data5
+    ?.map((data5) => Number(data5.sum))
+    .reduce((total5, accum) => Number(total5) + Number(accum), 0);
+  let creditWithOutfs = fullData.data6
+    ?.map((data6) => Number(data6.sum))
+    .reduce((total6, accum) => Number(total6) + Number(accum), 0);
+  // let vat = subBankDeposit * 0.15;
+  // let bankDeposit= subBankDeposit * 1.15;
+  // let grandTotal = subTotal * 1.15;
+  console.log(payment, "recieved payment   ////////============////////==========//////");
+  console.log(paymentWithOutfs, "recieved paymentWithOutfs   ////////============////////==========//////");
+  console.log(totalCash, "recieved totalCash   ////////============////////==========//////");
+  console.log(cashWithOutfs, "recieved cashWithOutfs   ////////============////////==========//////");
+  console.log(creditWithOutfs, "recieved creditWithOutfs   ////////============////////==========//////");
+
   const cashSoldItemList =
     cashData.length !== 0
       ? cashData
@@ -54,14 +75,14 @@ const SaleSummaryRecieptTemplate = (cashData, checked) => {
     margin: 0;
   }
 
-  body::before {
-    content: "";
-    position: absolute;
-    z-index: 9999;
-    inset: 0;
-    background: url('data:image/svg+xml;utf8,<svg style="transform:rotate(-25deg);font-size:5.2px; font-weight:800;font-family: Arial, Helvetica, sans-serif;" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 50 60"><text x="10" y="25"  fill="rgba(0, 0, 0, 0.25)">ATTACHMENT </text></svg>') 0 0/100% 100vh;
-    -webkit-print-color-adjust: exact !important;
-  }
+  // body::before {
+  //   content: "";
+  //   position: absolute;
+  //   z-index: 9999;
+  //   inset: 0;
+  //   background: url('data:image/svg+xml;utf8,<svg style="transform:rotate(-25deg);font-size:5.2px; font-weight:800;font-family: Arial, Helvetica, sans-serif;" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 50 60"><text x="10" y="25"  fill="rgba(0, 0, 0, 0.25)">ATTACHMENT </text></svg>') 0 0/100% 100vh;
+  //   -webkit-print-color-adjust: exact !important;
+  // }
  }
       .custom-border {
         border: 1px solid black;
@@ -173,7 +194,7 @@ const SaleSummaryRecieptTemplate = (cashData, checked) => {
                 </div>
 
     
-    <p style="text-align:center; text-decoration:underline;">SALES SUMMARY ATTACHMENT</p> 
+    <p style="text-align:center; text-decoration:underline;">SALES SUMMARY </p> 
         <table class="upper_table">
             
         <tr>
@@ -191,33 +212,37 @@ const SaleSummaryRecieptTemplate = (cashData, checked) => {
         </tr>
        ${cashSoldItemList}
      
-     </tr>
+      </tr>  
     
-    <tr>
-          <td id="amount-in-words-container" class="custom-border-left-bottom" rowspan="2" colspan="2" 
-          style="text-align: left;padding-left:10px;font-weight:700; border-left: none;
-           border-bottom: none;">
-           Focused On This Summery!
-           </td>
-
-          <td colspan="1" style="text-align: right; font-weight:700;">Total Sales</td>
-          <td colspan="1" style="text-align: right; font-weight:700;">VAT Payable</td>
-          <td colspan="1" style="text-align: right; font-weight:700;">Sub Amount</td>
-          <td colspan="1" style="text-align: right; font-weight:700;">Credit Recieved</td>
-          <td colspan="1" style="text-align: right; font-weight:700;">Bank Deposit</td>
-          <td colspan="1" style="text-align: right; font-weight:700;">Cash On Hand</td>
-          </tr>
-          <tr>
-          <td style="text-align: right; font-weight:700;">${numeral(grandTotal).format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral(vat).format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral(subTotal).format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral("Credit Recieved").format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral(bankDeposit).format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral("subTotal").format("0,0.00")}</td>
-          </tr>
-          
        </table>
-               
+
+      <div style="margin-top:20;">  
+       <table class="upper_table">
+            
+        <tr>
+            <th>Total Sales</th>
+            <th>VAT Payable</th>
+            <th>Tot.Sale(b/r15%)</th>
+            <th>Total Cash Sales</th>
+            <th>Bank Deposit</th>
+            <th>Credit Recieved</th>
+            <th>Total Credit Sales</th>
+            <th>Cash On Hand</th>
+
+        </tr>
+        <tr>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(subTotal) * 1.15).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash * 0.15) - Number(cashWithOutfs * 0.15) + Number(payment)).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(subTotal)).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash) * 1.15).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash * 1.15) - Number(cashWithOutfs * 1.15) + Number(payment)).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(payment) + Number(paymentWithOutfs)).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral((Number(subTotal) - Number(totalCash)) * 1.15).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(cashWithOutfs * 1.15) + Number(paymentWithOutfs)).format("0,0.00")}</td>
+        </tr>
+          
+       </table>  
+     </div>      
 <div style="display: flex; margin-top: 2px;">
   <div style="margin-right: 4px;">
     <p>Recieved by _______________________</p>
