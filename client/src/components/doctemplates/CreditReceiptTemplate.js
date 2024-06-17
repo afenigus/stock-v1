@@ -5,31 +5,24 @@ import numberToWords from "number-to-words";
 const CreditReceiptTemplate = (creditData, checked) => {
   console.log(creditData, "recieved casaahajggfaysjgfjasgfjas");
   let subTotal = creditData
-    .map((item) => Number(item.unitPrice) * Number(item.quantity))
+    .map((item) => Number(item.unitPrice /1.15) * Number(item.quantity))
     .reduce((total, num) => num + total, 0);
-  let vat = subTotal * 0.15;
-  let grandTotal = subTotal + vat;
+  let vat = numeral(Number(subTotal )* 0.15).format("0,0.00");
+  let grandTotal = numeral(Number(subTotal)*1.15).format("0,0.00");
   const creditSoldItemList =
     creditData.length !== 0
       ? creditData
           .map(
             (item, index) =>
               `
-
-            <tr class="data">
+              <tr class="data">
                 <td>${index + 1}</td>
                 <td>${item?.Item?.name + " "+ item?.Item?.model}</td>
                 <td>${item?.Item?.uom}</td>
                 <td>${Number(item?.quantity).formatNum()}</td>
-                <td style="text-align: right;">${Number(item?.unitPrice)
-                  .truncateNum()
-                  .formatNum()}</td>
-                <td style="text-align: right;">${(
-                  Number(item?.unitPrice) * Number(item?.quantity)
-                )
-                  .truncateNum()
-                  .formatNum()}</td>
-            </tr>
+                <td style="text-align: right;">${numeral(Number(item?.unitPrice)).format("0,0.00")}</td>
+                <td style="text-align: right;">${numeral(Number(item?.unitPrice * item?.quantity )/1.15).format("0,0.00")}</td>
+              </tr>
 
             `
           )
@@ -265,25 +258,20 @@ table.upper_table, .upper_table td {
   </div>
 </td>
 
-            
             <td colspan="1" style="text-align: right; font-weight:700;">Sub Amount</td>
-            <td style="text-align: right; font-weight:700;">${subTotal
-              .truncateNum()
-              .formatNum()}</td>
+            <td style="text-align: right; font-weight:700;">${numeral(subTotal)
+              .format("0,0.00")}</td>
           </tr>
         <tr>
             <td colspan="1" style="text-align: right; font-weight:700;">VAT(15%)</td>
-            <td style="text-align: right; font-weight:700;">${vat
-              .truncateNum()
-              .formatNum()}</td>
+            <td style="text-align: right; font-weight:700;">${numeral(vat)
+              .format("0,0.00")}</td>
           </tr>
           <tr>
             <td colspan="1" style="text-align: right; font-weight:700;">Total Amount</td>
-            <td style="text-align: right; font-weight:700;">${grandTotal
-              .truncateNum()
-              .formatNum()}</td>
+            <td style="text-align: right; font-weight:700;">${numeral(grandTotal)
+              .format("0,0.00")}</td>
           </tr>
-          <tr></tr>
         </table>
 <div style="display: flex; align-items: center; margin-top: 2px;">
   <p style="margin-right: 2px;">Mode of payment: </p>

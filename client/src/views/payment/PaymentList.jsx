@@ -111,7 +111,7 @@ const PaymentList = () => {
       render: (_, record) => {
         console.log("recod",record)
        return <p>
-          {numeral(Number(record?.remainingPayment)).format("0,0.00")}
+        { numeral(Number(record?.remainingPayment) + record.paymentAmount).format("0,0.00") }
         </p>
       },
     },
@@ -120,17 +120,18 @@ const PaymentList = () => {
       dataIndex: "paymentAmount",
       key: "Amount",
       render: (_, record) => (
-        <p>{numeral(Number(record.paymentAmount)).format("0,0.00")}</p>
+        <p>
+          {numeral(Number(record.paymentAmount)).format("0,0.00")}
+        </p>
       ),
     },
     {
       title: "Remaining Amount",
       render: (_, record) => (
         <p>
-          { numeral(Number(record?.remainingPayment) -
-            record.paymentAmount).format("0,0.00") }
+          {numeral(Number(record?.remainingPayment)).format("0,0.00")}
         </p>
-      ),
+      ),     
     },
     {
       render: (_, record) =>
@@ -255,7 +256,7 @@ const PaymentList = () => {
         pagination={false}
       />
     </div>
-  );
-};
+  )
+}
 
 export default PaymentList;

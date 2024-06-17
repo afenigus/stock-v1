@@ -8,8 +8,8 @@ const CashRecieptTemplate = (cashData, checked) => {
   let subTotal = cashData
     .map((item) => Number(item.unitPrice) * Number(item.quantity))
     .reduce((total, num) => num + total, 0);
-  let vat = subTotal * 0.15;
-  let grandTotal = subTotal*1.15;
+  let vat = numeral(Number(subTotal )* 0.15).format("0,0.00");
+  let grandTotal = numeral(Number(subTotal)*1.15).format("0,0.00");
   const cashSoldItemList =
     cashData.length !== 0
       ? cashData
@@ -22,9 +22,8 @@ const CashRecieptTemplate = (cashData, checked) => {
                 <td>${item?.Item?.name + " "+ item?.Item?.model}</td>
                 <td>${item?.Item?.uom}</td>
                 <td>${Number(item?.quantity).formatNum()}</td>
-                <td style="text-align: right;">${numeral(Number(item?.unitPrice)
-                  .formatNum()).format("0,0.00")}</td>
-                <td style="text-align: right;">${numeral(Number(item?.unitPrice * item?.quantity).formatNum()).format("0,0.00")}</td>
+                <td style="text-align: right;">${numeral(Number(item?.unitPrice)).format("0,0.00")}</td>
+                <td style="text-align: right;">${numeral(Number(item?.unitPrice * item?.quantity )/1.15).format("0,0.00")}</td>
             </tr>
 
             `
@@ -215,7 +214,7 @@ const CashRecieptTemplate = (cashData, checked) => {
         <tr>
           <th>No</th>
        
-            <th>Item name</th>
+            <th>Item Name</th>
             <th>UOM</th>
             <th>Quantity</th>
             <th>Unit Price</th>

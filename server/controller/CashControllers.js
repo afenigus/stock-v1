@@ -11,18 +11,19 @@ exports.getsales = catchAsync(async (req, res) => {
   }
   const query = `
   SELECT
-  "referenceNumber","fsNumber",date,"fullName",SUM((quantity*"unitPrice"))
+  "referenceNumber","fsNumber",date,"fullName",SUM((quantity*"unitPrice")/1.15),sum(payment) as sum2
 FROM (
-  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice" FROM "Cash"
-  join "Customers" as c on c.id = "Cash"."CustomerId" 
+  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice",(select 0) as payment FROM "Cash"
+  join "Customers" as c on c.id = "Cash"."CustomerId"
 
   UNION ALL
-  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice"  FROM "Credits"
+  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice",((quantity*"unitPrice")-credit2pay) as payment  FROM "Credits"
   join "Customers" as c on c.id = "Credits"."CustomerId" 
 
 ) AS combined
 WHERE date BETWEEN :from and  :to
-GROUP by "referenceNumber","fsNumber",date ,"fullName";
+GROUP by "referenceNumber","fsNumber",date ,"fullName"
+order by "referenceNumber";
 
   `;
 
@@ -36,22 +37,26 @@ GROUP by "referenceNumber","fsNumber",date ,"fullName";
  WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
  
   `;
-    const query4 = `
-SELECT sum("unitPrice"*quantity) from "Cash"
+  const query4 = `
+SELECT sum(("unitPrice"*"quantity")/1.15)from "Cash"
 WHERE date BETWEEN :from and  :to;
 
   `
   const query5 = `
-SELECT sum("unitPrice"*quantity) from "Cash"
+SELECT sum(("unitPrice"*"quantity")/1.15) from "Cash"
 WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
 
   `;
-;
   const query6 = `
-SELECT sum("unitPrice"*quantity) from "Credits"
+SELECT sum(("unitPrice"*"quantity")*1.15) from "Credits"
 WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
 
   `;
+//   const query7 = `
+// SELECT "paymentAmount" from "Payments"
+// WHERE date BETWEEN :from and  :to;
+
+//   `;
   const results = await sequelize.query(query, {
     replacements: { from: fromDate, to: toDate },
     type: QueryTypes.SELECT,
@@ -77,6 +82,10 @@ WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
     replacements: { from: fromDate, to: toDate },
     type: QueryTypes.SELECT,
   });
+  // const result7 = await sequelize.query(query7, {
+  //   replacements: { from: fromDate, to: toDate },
+  //   type: QueryTypes.SELECT,
+  // });
   console.log("|||||||", results);
   res.status(201).json({
     status: "success",
@@ -86,6 +95,7 @@ WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
     data4: result4,
     data5: result5,
     data6: result6,
+    // data7: result7,
   });
 });
 

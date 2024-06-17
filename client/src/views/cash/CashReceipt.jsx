@@ -54,7 +54,7 @@ const CashReceipt = () => {
       dataIndex: "unitPrice",
       key: "unitPrice",
       render: (_, record) =>
-        numeral(Number(record?.unitPrice )).format("0,0.00"),
+        numeral(Number(record?.unitPrice )/1.15).format("0,0.00"),
     },
     {
       title: "Total",
@@ -62,7 +62,7 @@ const CashReceipt = () => {
       key: "total",
       render: (_, record) =>
         numeral(
-          Number(record?.quantity * Number(record?.unitPrice))
+          Number(record?.quantity * Number(record?.unitPrice)/1.15)
         ).format("0,0.00"),
     },
   ];
@@ -87,12 +87,12 @@ const CashReceipt = () => {
   }, [recieptData]);
   console.log(totalAmount, "toatl maounkjfaeiufjauiwfuijawjio");
   let subTotal = recieptData
-    .map((item) => Number(item.unitPrice) * Number(item.quantity))
+    .map((item) => Number(item.unitPrice/1.15) * Number(item.quantity))
     .reduce((total, num) => num + total, 0);
-  // let vat = subTotal * 0.15;
-  // let grandTotal = subTotal + vat;
-  let grandTotal = subTotal * 1.15;
-  let vat =  grandTotal - subTotal;
+  let vat = subTotal * 0.15;
+  let grandTotal = subTotal + vat;
+  // let grandTotal = subTotal * 1.15;
+  // let vat =  grandTotal - subTotal;
   useEffect(() => {
     console.log(subTotal, "sub total");
     setSubAmount(subTotal);

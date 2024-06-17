@@ -11,8 +11,9 @@ const SaleSummary = () => {
   const [form] = useForm();
   const [recieptData, setRecieptData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [payment, setPayment] = useState();
   const [fullData, setFullData] = useState();
+  const [payment, setPayment] = useState();
+  const [paymentWithfs, setPaymentWithfs] = useState();
   const [paymentWithOutfs, setPaymentWithOutfs] = useState();
   const [totalCash, setTotalCash] = useState();
   const [cashWithOutfs, setCashWithOutfs] = useState();
@@ -60,21 +61,40 @@ const SaleSummary = () => {
       key: "fullnamer",
     },
     {
+      title: "Credit Payments",
+      dataIndex: "paymentAmount",
+      key: "payment",
+      render: (_, record) => {
+        // if (record.referenceNumber.startsWith("CS")) {
+      //   return ''
+      //   }
+      //   return <p> {numeral(Number(record.sum2)).format("0,0.00")}</p>
+      // }
+        if (Number(record.sum2)==0) {
+          return ''
+        }
+        return <p> {numeral(Number(record.sum2)).format("0,0.00")}</p>
+      }
+       
+    },
+    {
       title: "Sub Total",
       dataIndex: "sum",
-      key: "sumss",
-      render: (_, record) => numeral(record.sum).format("0,0.00"),
+      key: "subtotal",
+      render: (_, record) =>
+        numeral(Number(record.sum)).format("0,0.00"),
     },
     {
       title: "VAT(15%)",
-      dataIndex: "vat",
-      key: "vats",
-      render: (_, record) => numeral(record.sum * 0.15).format("0,0.00"),
+      dataIndex: "sum",
+      key: "vat",
+      render: (_, record) =>
+      numeral(Number(record.sum)*0.15).format("0,0.00"),
     },
     {
       title: "Total Amount",
       dataIndex: "total",
-      key: "totals",
+      key: "totalAmount",
       render: (_, record) =>
         numeral(Number(record.sum) * 1.15).format("0,0.00"),
     },
@@ -90,7 +110,7 @@ const SaleSummary = () => {
     );
     setRecieptData(response?.data?.data);
     setFullData(response?.data);
-    setPayment(response?.data?.data2[0].sum);
+    setPaymentWithfs(response?.data?.data2[0].sum);
     setPaymentWithOutfs(response?.data?.data3[0].sum);
     setTotalCash(response?.data?.data4[0].sum);
     setCashWithOutfs(response?.data?.data5[0].sum);
@@ -105,7 +125,11 @@ const SaleSummary = () => {
 
     setBankDeposit(subBankDeposit);
     console.log(subTotal.truncateNum(), "subTotal ..............");
-    console.log(cashWithOutfs*1.15 , "cashotal ..............");
+    console.log(totalCash*1.15 , "totalCash ..............");
+    console.log(cashWithOutfs*1.15 , "cashWithOutfs ..............");
+    console.log(payment , "payment ..............");
+    console.log(paymentWithfs , "paymentWithfs ..............");
+    console.log(paymentWithOutfs , "paymentWithOutfs ..............");
     setSubTotal(subTotal.truncateNum());
     setLoading(false);
 
@@ -234,7 +258,7 @@ const SaleSummary = () => {
                   <div className=" ">
                     <span className="font-bold text-xs mr-2">VAT Payable:</span>
                     <span className="text-xs">
-                      {numeral(Number(totalCash * 0.15) - Number(cashWithOutfs * 0.15) + Number(payment)).format("0,0.00")}
+                      {numeral(Number(bankDeposit) * 0.15).format("0,0.00")}
                     </span>
                   </div>
                   <div className=" ">
@@ -260,13 +284,13 @@ const SaleSummary = () => {
                   <div className=" ">
                     <span className="font-bold text-xs mr-2">Bank Deposit:</span>
                     <span className="text-xs">
-                      {numeral(Number(totalCash * 1.15) - Number(cashWithOutfs * 1.15) + Number(payment)).format("0,0.00")}
+                      {numeral(Number(totalCash * 1.15) - Number(cashWithOutfs * 1.15) + Number(paymentWithfs)).format("0,0.00")}
                     </span>
                   </div>
                   <div className=" ">
                     <span className="font-bold text-xs mr-2">Credit Recieved</span>
                     <span className="text-xs">
-                      {numeral(Number(payment) + Number(paymentWithOutfs)).format("0,0.00")}
+                      {numeral(Number(paymentWithfs) + Number(paymentWithOutfs)).format("0,0.00")}
                     </span>
                   </div>
                   <div className=" ">

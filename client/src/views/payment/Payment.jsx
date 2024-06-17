@@ -120,7 +120,7 @@ const Payment = ({
       // });
       console.log(selectedCredit, "item");
       form.setFieldValue("ItemId", selectedCredit.id);
-      // ItemId: selectedCredit.id,
+      form .setFieldValue("fsNumber",selectedCredit.fsNumber)
       // setItemID(selectedCredit.id);
       // form.setFieldsValue({
       //   paymentdDate: selectedCredit.createdAt,

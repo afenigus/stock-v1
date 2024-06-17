@@ -132,6 +132,7 @@ const SideBar = (props) => {
     getItem("Receipt", "/receipt", <CreditCardOutlined />, [
       getItem("Cash Receipt", "/cash/cashReceipt", <FileDoneOutlined />),
       getItem("Credit Receipt", "/credit/creditReceipt", <FileDoneOutlined />),
+      // getItem("Payment Receipt", "/payment/paymentReceipt", <FileDoneOutlined />),
     ]),
     getItem("Sale Summary", "/summary", <AppstoreOutlined />),
     getItem("Contact", "/contact", <ContactsOutlined />),

@@ -9,6 +9,7 @@ const SaleSummaryTemplates = (data, fileName) => {
     "R.F. Number": data.referenceNumber,
     "F.S. Number": data.fsNumber,
     "Customer Name": data.fullName,
+    "Credit Payment": Number(data.sum2),
     "Sub Total": Number(data.sum),
     "VAT(15%)": Number(data.sum * 0.15),
     "Total Amount": Number(data.sum * 1.15),

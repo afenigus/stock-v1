@@ -23,8 +23,7 @@ exports.createPayment = catchAsync(async (req, res) => {
       error: "invalid remaining Amount",
     });
   }
-  req.body.remainingPayment = Number(credit.credit2pay);
-  let payment = await Payment.create(req.body);
+
 
   credit.credit2pay =
     Number(credit.credit2pay) - Number(req.body.paymentAmount);
@@ -35,7 +34,8 @@ exports.createPayment = catchAsync(async (req, res) => {
     Number(customer.remainingAmount) - Number(req.body.paymentAmount);
   console.log("|||||||||||||", customer.remainingAmount);
   await customer.save();
-
+  req.body.remainingPayment = Number(credit.credit2pay);
+  let payment = await Payment.create(req.body);
   payment = { ...payment, referenceNumber: credit.referenceNumber };
   res.status(201).json({
     status: "success",

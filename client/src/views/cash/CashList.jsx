@@ -136,7 +136,7 @@ const CashList = () => {
     {
       title: "Total Price",
       // (record.quantity * record.item_price),
-      render: (_, record) => (<p>{numeral(record.unitPrice*record.quantity).format('0,0.00')}</p>),
+      render: (_, record) => (<p>{numeral(Number(record.quantity * record.unitPrice)).format('0,0.00')}</p>),
     },
     {
       render: (_, record) => (

@@ -8,11 +8,11 @@ const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
   let subTotal = cashData
     ?.map((data) => Number(data.sum))
     .reduce((total, accum) => Number(total) + Number(accum), 0);
-  //  const subBankDeposit = cashData
-  //     .filter((data) => data.fsNumber !== null && data.fsNumber !== "")
-  //     .map((data) => Number(data.sum))
-  //   .reduce((total, accum) => Number(total) + Number(accum), 0);
-  // console.log(subBankDeposit, "recieved subBankDeposit   ////////============////////==========//////");
+   const subBankDeposit = cashData
+      .filter((data) => data.fsNumber !== null && data.fsNumber !== "")
+      .map((data) => Number(data.sum))
+    .reduce((total, accum) => Number(total) + Number(accum), 0);
+  console.log(subBankDeposit, "recieved subBankDeposit   ////////============////////==========//////");
   const payment = fullData.data2
     ?.map((data2) => Number(data2.sum))
     .reduce((total2, accum) => Number(total2) + Number(accum), 0);
@@ -54,6 +54,7 @@ const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
                 <td>${item?.referenceNumber || ""}</td>
                 <td>${item?.fsNumber || ""}</td>
                 <td>${item?.fullName}</td>
+                <td>${numeral(Number(item?.sum2)).format("0,0.00")}</td>
                 <td>${numeral(Number(item?.sum)).format("0,0.00")}</td>
                 <td style="text-align: right;">${numeral(Number(item?.sum) * 0.15).format("0,0.00")}</td>
                 <td style="text-align: right;">${numeral(Number(Number(item?.sum) * 1.15)).format("0,0.00")}</td>
@@ -204,8 +205,9 @@ const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
             <th>R.F. Number</th>
             <th>F.S. Number</th>
             <th>Customer Name</th>
+            <th>Credit Payment</th>
             <th>Sub Total</th>
-            <th>VAT</th>
+            <th>VAT(15%)</th>
             <th>Total Amount</th>
      
 
@@ -232,7 +234,7 @@ const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
         </tr>
         <tr>
           <td style="text-align: right; font-weight:700;">${numeral(Number(subTotal) * 1.15).format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash * 0.15) - Number(cashWithOutfs * 0.15) + Number(payment)).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(subBankDeposit) * 0.15).format("0,0.00")}</td>
           <td style="text-align: right; font-weight:700;">${numeral(Number(subTotal)).format("0,0.00")}</td>
           <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash) * 1.15).format("0,0.00")}</td>
           <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash * 1.15) - Number(cashWithOutfs * 1.15) + Number(payment)).format("0,0.00")}</td>
