@@ -1,4 +1,4 @@
-const { Payment, Credit, Customer, Item } = require("../models");
+const { Payment, Credit, Customer, Item, sequelize } = require("../models");
 const catchAsync = require("../utils/catchAsync");
 const { Sequelize, where } = require("sequelize");
 
@@ -42,6 +42,58 @@ exports.createPayment = catchAsync(async (req, res) => {
     data: payment,
   });
 });
+
+exports.getPaymentSum = async (req, res) => {
+  const {from,to} = req.query
+  console.log("|||||||")
+
+  const fromDate = new Date(from);
+  const toDate = new Date(to);
+
+  if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
+    return res.status(400).send('Invalid date format');
+  }
+
+  console.log("|||||||||||||||||||||||||||||||||||||||||||||||||||||",fromDate,toDate)
+// const query = `
+     
+//        SELECT concat(cr."referenceNumber",' - ' ,c."fullName") as credit_reference,"Payments"."referenceNumber","Payments"."fsNumber", "Payments".date,
+//        SUM("paymentAmount") as sump,min("remainingPayment") as sumr
+//       FROM "Payments"
+//       join "Credits" as cr on cr.id = "Payments"."CreditId"
+//       JOIN "Customers" as c ON c.id = cr."CustomerId"
+//       WHERE "Payments".date BETWEEN :from AND :to
+//       GROUP BY "Payments"."referenceNumber","Payments"."fsNumber", "Payments".date, c.id,cr."referenceNumber";
+//     `;
+const query = `
+      SELECT cr."referenceNumber" as credit_reference,"Payments"."referenceNumber","Payments"."fsNumber", "Payments".date,
+      c."fullName", SUM("paymentAmount") as sump,min("remainingPayment") as sumr
+      FROM "Payments"
+      join "Credits" as cr on cr.id = "Payments"."CreditId"
+      JOIN "Customers" as c ON c.id = cr."CustomerId"
+      WHERE "Payments".date BETWEEN :from AND :to
+      GROUP BY cr."referenceNumber","Payments"."referenceNumber","Payments"."fsNumber", "Payments".date, c.id
+      ORDER BY cr."referenceNumber" DESC;
+      
+    `;
+
+    const results = await sequelize.query(query, {
+      replacements: { from: fromDate, to: toDate },
+      type: Sequelize.QueryTypes.SELECT,
+    });
+
+
+// const results = await sequelize.query(query, { type: QueryTypes.SELECT });
+console.log("|||||||",results)
+
+  res.status(200).json({
+    status: "success",
+    data: results,
+  });
+
+ 
+;
+};
 
 exports.getPayments = catchAsync(async (req, res) => {
   try {
@@ -148,6 +200,7 @@ exports.getPayments = catchAsync(async (req, res) => {
     res.status(500).json({ status: "error", message: "Internal server error" });
   }
 });
+
 
 exports.getPayment = async (req, res) => {
   const payment = await Payment.findByPk(req.params.id, {

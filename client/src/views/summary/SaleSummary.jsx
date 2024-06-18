@@ -60,23 +60,23 @@ const SaleSummary = () => {
       dataIndex: "fullName",
       key: "fullnamer",
     },
-    {
-      title: "Credit Payments",
-      dataIndex: "paymentAmount",
-      key: "payment",
-      render: (_, record) => {
-        // if (record.referenceNumber.startsWith("CS")) {
-      //   return ''
-      //   }
-      //   return <p> {numeral(Number(record.sum2)).format("0,0.00")}</p>
-      // }
-        if (Number(record.sum2)==0) {
-          return ''
-        }
-        return <p> {numeral(Number(record.sum2)).format("0,0.00")}</p>
-      }
+    // {
+    //   title: "Credit Payments",
+    //   dataIndex: "paymentAmount",
+    //   key: "payment",
+    //   render: (_, record) => {
+    //     // if (record.referenceNumber.startsWith("CS")) {
+    //   //   return ''
+    //   //   }
+    //   //   return <p> {numeral(Number(record.sum2)).format("0,0.00")}</p>
+    //   // }
+    //     if (Number(record.sum2)==0) {
+    //       return ''
+    //     }
+    //     return <p> {numeral(Number(record.sum2)).format("0,0.00")}</p>
+    //   }
        
-    },
+    // },
     {
       title: "Sub Total",
       dataIndex: "sum",

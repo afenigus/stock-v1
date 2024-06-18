@@ -13,7 +13,7 @@ const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
       .map((data) => Number(data.sum))
     .reduce((total, accum) => Number(total) + Number(accum), 0);
   console.log(subBankDeposit, "recieved subBankDeposit   ////////============////////==========//////");
-  const payment = fullData.data2
+  const paymentWithfs = fullData.data2
     ?.map((data2) => Number(data2.sum))
     .reduce((total2, accum) => Number(total2) + Number(accum), 0);
   let paymentWithOutfs = fullData.data3
@@ -31,7 +31,7 @@ const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
   // let vat = subBankDeposit * 0.15;
   // let bankDeposit= subBankDeposit * 1.15;
   // let grandTotal = subTotal * 1.15;
-  console.log(payment, "recieved payment   ////////============////////==========//////");
+  console.log(paymentWithfs, "recieved paymentWithfs   ////////============////////==========//////");
   console.log(paymentWithOutfs, "recieved paymentWithOutfs   ////////============////////==========//////");
   console.log(totalCash, "recieved totalCash   ////////============////////==========//////");
   console.log(cashWithOutfs, "recieved cashWithOutfs   ////////============////////==========//////");
@@ -237,8 +237,8 @@ const SaleSummaryRecieptTemplate = (cashData, checked,fullData) => {
           <td style="text-align: right; font-weight:700;">${numeral(Number(subBankDeposit) * 0.15).format("0,0.00")}</td>
           <td style="text-align: right; font-weight:700;">${numeral(Number(subTotal)).format("0,0.00")}</td>
           <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash) * 1.15).format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash * 1.15) - Number(cashWithOutfs * 1.15) + Number(payment)).format("0,0.00")}</td>
-          <td style="text-align: right; font-weight:700;">${numeral(Number(payment) + Number(paymentWithOutfs)).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(totalCash * 1.15) - Number(cashWithOutfs * 1.15) + Number(paymentWithfs)).format("0,0.00")}</td>
+          <td style="text-align: right; font-weight:700;">${numeral(Number(paymentWithfs) + Number(paymentWithOutfs)).format("0,0.00")}</td>
           <td style="text-align: right; font-weight:700;">${numeral((Number(subTotal) - Number(totalCash)) * 1.15).format("0,0.00")}</td>
           <td style="text-align: right; font-weight:700;">${numeral(Number(cashWithOutfs * 1.15) + Number(paymentWithOutfs)).format("0,0.00")}</td>
         </tr>

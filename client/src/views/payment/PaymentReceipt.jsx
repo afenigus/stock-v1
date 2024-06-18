@@ -1,198 +1,29 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  Button,
-  DatePicker,
-  Empty,
-  Form,
-  Input,
-  Select,
-  Table,
-  message,
-} from "antd";
+import { Button, Card, Checkbox, DatePicker, Form, Input, Table } from "antd";
 import { useForm } from "antd/es/form/Form";
 import dayjs from "dayjs";
 import api from "../../utils/api";
+import { Link } from "react-router-dom";
 import numeral from "numeral";
-
-const PaymentReceipt = ({ storePayment, setStorePayment, searchData }) => {
-  const [credits, setCredits] = useState([]);
-  const [recieptData, setRecieptData] = useState([]);
-
-  const [focusedSelectCredit, setFocusedSelectCredit] = useState(false);
-  const [paymentID, setPaymentID] = useState();
-  const [searchText, setSearchText] = useState("");
-  const [selectedCredit, setSelectedCredit] = useState("");
+import PaymentReceiptTemplete from "../../components/doctemplates/PaymentReceiptTemplete";
+const PaymentReceipt = () => {
   const [form] = useForm();
+  const [recieptData, setRecieptData] = useState([]);
+  const [fullData, setFullData] = useState();
   const [loading, setLoading] = useState(false);
+  const dateFormat = "DD/MM/YYYY";
+  const [paymentWithfs, setPaymentWithfs] = useState();
+  const [paymentWithOutfs, setPaymentWithOutfs] = useState();
   const inputRef = useRef();
   const [isInputFocused, setIsInputFocused] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const role = localStorage.getItem("role");
   const [pagination, setPagination] = useState({
     current: 1,
     pageSize: 5,
     showSizeChanger: true,
     pageSizeOptions: ["5", "10", "20", "50"],
   });
-  const dateFormat = "DD/MM/YYYY";
-  const handlePaginationChange = (page, pageSize) => {
-    setPagination({ ...pagination, current: page, pageSize });
-  };
-  const recieptHandler = async (values) => {
-    console.log(values);
-    const data = JSON.parse(values.referenceNumber);
-    const itemName = data.Item.name;
-    const referenceNumber = data?.referenceNumber;
-    console.log(data, "parsed data");
-    setLoading(true);
-    const fromDate = dayjs(values.fromDate).format("YYYY-MM-DD");
-    const toDate = dayjs(values.toDate).format("YYYY-MM-DD");
-
-    const response = await api.get(
-      `/payment?report=${true}&fromDate=${fromDate}&toDate=${toDate}&referenceNumber=${referenceNumber}&itemName=${itemName}`
-    );
-    setRecieptData(response?.data?.data);
-    setLoading(false);
-
-    console.log(response, "response dalkwjdlkawlkd");
-  };
-
-  async function searchcredits() {
-    try {
-      const credits = await api.get(
-        `credit?page=${1}&limit=${10}&searchText=${searchText}`
-      );
-console.log( credits.data.data,"insied searhc credits dropdown fetch)))))))")
-      const credit2payed = credits.data.data
-        .filter(
-          (item) =>
-            Number(item.credit2pay) !==
-            Number(item.quantity) * Number(item.unitPrice)
-        )
-        .map((data) => data);
-      const fullyPaid = credits.data.data
-        .filter(
-          (item) =>
-            Number(item.quantity) * Number(item.unitPrice) !== 0 &&
-            Number(item.credit2pay) === 0
-        )
-        .map((data) => data);
-
-      console.log(credit2payed, "search result for credits");
-      console.log(fullyPaid, "search result for fullyPaid");
-      // setCredits([...credit2payed, ...fullyPaid]);
-      setCredits(credit2payed);
-    } catch (error) {}
-  }
-  const handleFinish = (values) => {
-    console.log(values, "values");
-    const { crediterreference, paymentDate, ...filteredValues } = values;
-    const creditInfo = JSON.parse(crediterreference);
-    console.log(crediterreference, "crediterreference");
-    console.log(creditInfo, "creditInfo");
-
-    const Payments = {
-      ...filteredValues,
-      date: dayjs(paymentDate).format("YYYY-MM-DD"),
-      CreditId: selectedCredit.id,
-    };
-    console.log(Payments, "Payments======");
-
-    api
-      .post("payment", Payments)
-      .then((response) => {
-        if (response.status === 201) {
-          message.success("Payment Added Successfully!");
-          // setPaymentAddView(false);
-          form.resetFields();
-          setSelectedCredit("");
-          console.log(
-            "reponse _______________________________________________-------------------------",
-            response.data.data.referenceNumber
-          );
-          const formattedValues = {
-            referenceNumber: creditInfo.referenceNumber,
-            paymentAmount: filteredValues.paymentAmount,
-            rfNumber: filteredValues.rfNumber,
-            date: dayjs(values.date).format("YYYY-MM-DD"),
-          };
-          setStorePayment([...storePayment, formattedValues]);
-          searchData();
-          setIsInputFocused(true);
-        } else {
-          message.error("An error occurred");
-        }
-        console.log(response, "response from Payment view");
-      })
-      .finally((response) => {});
-  };
-  useEffect(() => {
-    inputRef.current.focus();
-  }, []);
-  useEffect(() => {
-    if (focusedSelectCredit) {
-      const delayTimer = setTimeout(() => {
-        searchcredits();
-      }, 300);
-
-      return () => {
-        clearTimeout(delayTimer);
-      };
-    } else {
-      setCredits([]);
-    }
-  }, [focusedSelectCredit]);
-  const NoContentFoundcredit = () => (
-    <div className="p-5">
-      {" "}
-      <Empty
-        className=" boder-red-900 flex flex-col credits-center"
-        image="https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg"
-        imageStyle={{}}
-        description={
-          <span className="text-gray-400">
-            <h3>No results found</h3>
-            <h3>Check your search keyword</h3>
-          </span>
-        }></Empty>
-    </div>
-  );
-
-  useEffect(() => {
-    if (selectedCredit) {
-      console.log(selectedCredit, "item");
-      form.setFieldValue("ItemId", selectedCredit.id);
-      console.log(paymentID);
-    }
-  }, [selectedCredit]);
-
-  const onChange = (value, option) => {
-    console.log(value, "value***********************");
-  };
-
-  const onSearch = (value) => {
-    console.log("search:", value);
-    setSearchText(value);
-  };
-  // const handleSearch = async (values) => {
-  //   console.log(values);
-  //   setLoading(true);
-  //   const fromDate = dayjs(values.fromDate).format("YYYY-MM-DD");
-  //   const toDate = dayjs(values.toDate).format("YYYY-MM-DD");
-
-  //   const response = await api.get(
-  //     `/payment?report=${true}&fromDate=${fromDate}&toDate=${toDate}&referenceNumber=${
-  //       values?.referenceNumber
-  //     }`
-  //   );
-  // };
-  console.log("selectedCredit____________________");
-  const handleSelect = (value, label) => {
-    // console.log(, "<-value");
-    const parsedValue = JSON.parse(value);
-    setSelectedCredit(parsedValue);
-    // console.log(parsedValue, "parsed value");
-    // handleSearch(parsedValue?.referenceNumber);
-  };
-
   const columns = [
     {
       title: "#",
@@ -201,148 +32,216 @@ console.log( credits.data.data,"insied searhc credits dropdown fetch)))))))")
       render: (text, record, index) => index + 1,
     },
     {
-      title: "Payment Date",
+      title: "Date",
       dataIndex: "date",
-      key: "Dates",
+      key: "salesdater",
       render: (_, record) =>
         record.date.slice(0, 10).split("-").reverse().join("/"),
     },
     {
-      title: "Reference Number",
+      title: "R.F. Number",
       dataIndex: "referenceNumber",
-      key: "ReferenceNumber",
+      key: "rfsNumberr",
     },
     {
       title: "F.S. Number",
       dataIndex: "fsNumber",
-      key: "fsNumber",
+      key: "fsNumberrsms",
     },
     {
       title: "Crediter References",
-      dataIndex: "crediterreference",
-      key: "crediterreference",
-      render: (_, record) => record.Credit.referenceNumber,
+      dataIndex: "credit_reference",
+      key: "crediterreferencess",
     },
     {
       title: "Total Credit",
       render: (_, record) => {
-        console.log("recod", record);
-        return (
-          <p>{numeral(Number(record?.remainingPayment)).format("0,0.00")}</p>
-        );
+        console.log("recod",record)
+       return <p>
+        { numeral(Number(record?.sump) + Number( record.sumr)).format("0,0.00") }
+        </p>
       },
     },
     {
       title: "Payment Amount",
       dataIndex: "paymentAmount",
-      key: "Amount",
+      key: "Amountss",
       render: (_, record) => (
-        <p>{numeral(Number(record.paymentAmount)).format("0,0.00")}</p>
+        <p>
+          {numeral(Number(record.sump)).format("0,0.00")}
+        </p>
       ),
     },
     {
       title: "Remaining Amount",
       render: (_, record) => (
         <p>
-          {numeral(
-            Number(record?.remainingPayment) - record.paymentAmount
-          ).format("0,0.00")}
+          {numeral(Number(record?.sumr)).format("0,0.00")}
         </p>
-      ),
+      ),     
     },
   ];
+  const recieptHandler = async (values) => {
+    console.log(values);
+    setLoading(true);
+    const fromDate = dayjs(values.fromDate).format("YYYY-MM-DD");
+    const toDate = dayjs(values.toDate).format("YYYY-MM-DD");
 
+    const response = await api.get(
+      `/payment/summaryp/?from=${fromDate}&to=${toDate}`
+    );
+    const response2 = await api.get(
+      `/cash/sale-summary?from=${fromDate}&to=${toDate}`
+    );
+    setRecieptData(response?.data?.data);
+    setFullData(response2?.data);
+    setPaymentWithfs(response2?.data?.data2[0].sum);
+    setPaymentWithOutfs(response2?.data?.data3[0].sum);
+    console.log(paymentWithfs , "paymentWithfs ..............");
+    console.log(paymentWithOutfs , "paymentWithOutfs ..............");
+    console.log(response, "response dalkwjdlkawlkd");
+    setLoading(false);
+  };
+  useEffect(() => {
+    console.log(recieptData, "reciept data");
+  }, [recieptData]);
+ 
+  const handlePaginationChange = (page, pageSize) => {
+    setPagination({ ...pagination, current: page, pageSize });
+  };
+  const handlePrint = () => {
+    PaymentReceiptTemplete(recieptData, checked,fullData);
+  }
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
+  // const handleExport = (data) => {
+  //   message.success("Data exported successfully");
+  //   console.log(data, "print data");
+  //   CreditSummaryTemplates(data);
+  // };
   return (
     <div>
-      <Form
-        className="flex justify- items-end "
-        name="Login form"
-        labelCol={{ span: 24 }}
-        wrapperCol={{ span: 24 }}
-        onFinish={recieptHandler}
-        form={form}>
-        <Form.Item
-          className="w-1/3"
-          name="referenceNumber"
-          label="Creditor References"
-          rules={[
-            {
-              required: true,
-              message: "Please Enter crediter references",
-            },
-          ]}>
-          <Select
-            // mode="multiple"
-            showSearch
-            onSelect={handleSelect}
-            optionFilterProp="children"
-            onSearch={onSearch}
-            // filterOption={filterOption}
-            ref={inputRef}
-            autoFocus={isInputFocused}
-            onFocus={() => setIsInputFocused(false)}
-            placeholder="Dropdown references"
-            onClick={() => {
-              setFocusedSelectCredit(true);
-            }}
-            notFoundContent={<NoContentFoundcredit />}
-            onChange={onChange}>
-            {credits?.map((credit) => {
-              return (
-                <Option key={credit.id} value={JSON.stringify(credit)}>
-                  {credit.referenceNumber +
-                    " - " +
-                    // credit.Customer.fullName +"-" +
-                    credit.Item.name +
-                    "/" +
-                    credit.Item.model}
-                </Option>
-              );
-            })}
-          </Select>
-        </Form.Item>
-        {/* <Form.Item
-          className="w-1/3"
-          rules={[{ required: true, message: "Please enter date" }]}
-          name="fromDate"
-          label="From">
-          <DatePicker
-            className="w-full"
-            format={dateFormat}
-            placeholder="Enter from date"
+      <div>
+        <Form
+          className="pl-40 pr-40 flex justify- items-end "
+          name="Login form"
+          labelCol={{ span: 24 }}
+          wrapperCol={{ span: 24 }}
+          onFinish={recieptHandler}
+          form={form}>
+          <Form.Item
+            className="w-1/3"
+            rules={[{ required: true, message: "Please enter date" }]}
+            name="fromDate"
+            label="From">
+            <DatePicker
+              className="w-full"
+              format={dateFormat}
+              ref={inputRef}
+              autoFocus={isInputFocused}
+              onFocus={() => setIsInputFocused(false)}
+              placeholder="Enter from date"
+            />
+          </Form.Item>
+          <Form.Item
+            className="w-1/3"
+            rules={[{ required: true, message: "Please enter date" }]}
+            name="toDate"
+            label="To">
+            <DatePicker
+              className="w-full"
+              format={dateFormat}
+              placeholder="Enter to date"
+            />
+          </Form.Item>
+          <Form.Item>
+            <Button className="w-full" htmlType="submit">
+              Submit
+            </Button>
+          </Form.Item>
+          <Link to="/payment/CreditPayment">
+          <Form.Item>
+            <Button className=" ml-2">
+              Credit Payment
+            </Button>
+            </Form.Item>
+          </Link> 
+          {/* <Form.Item>
+            {role === "admin" && (
+              <Button
+                onClick={() => {
+                  handleExport(recieptData);
+                }}
+                className="ml-2">
+                Export To Excel
+              </Button>
+            )}
+          </Form.Item> */}
+        </Form>
+        <div className="bg-white flex flex-col rounde shadow-lg p-6 pt-0 max-w-[50rem] mx-auto mt-1">
+          <div>
+            <button
+              onClick={handlePrint}
+              className="bg-[#1677FF] inline-block text-white float-right rounded py-1 px-5 bordr border-rose-400">
+              Print
+            </button>
+          </div>
+         <div>
+            <div className="tag">
+              <h1 className="text-[1rem] flex items-center justify-center">
+                TESFAYE TILAHUN IMPORTER OF PAPER & PAPER PRODUCTS
+              </h1>
+              <h1 className=" mt-2 w-full flex flex-wrap items-center justify-center">
+                0911 48 27 04/0975 55 11 37/0975 55 11 26
+              </h1>
+              <h1 className=" mt-2 w-full flex flex-wrap items-center justify-center">
+                Addis Ababa Ethiopia
+              </h1>
+          </div>
+            <h1 className=" flex justify-center pl-5 text-base underline m-4">
+               CREDIT PAYMENT SUMMARY
+            </h1>
+            <Table
+              pagination={{
+                ...pagination,
+                onChange: handlePaginationChange,
+              }}
+              loading={loading}
+              rowKey={(record) => record.id}
+              dataSource={recieptData}
+              columns={columns}
           />
-        </Form.Item>
-        <Form.Item
-          className="w-1/3"
-          rules={[{ required: true, message: "Please enter date" }]}
-          name="toDate"
-          label="To">
-          <DatePicker
-            className="w-full"
-            format={dateFormat}
-            placeholder="Enter to date"
-          />
-        </Form.Item> */}
-        <Form.Item>
-          <Button className="w-full" htmlType="submit">
-            Submit
-          </Button>
-        </Form.Item>
-        {/* </div> */}
-      </Form>
-      <Table
-        pagination={{
-          ...pagination,
-          onChange: handlePaginationChange,
-        }}
-        // title={(record) => handleCalculation(record)}
-        rowKey={(record) => record.id}
-        columns={columns}
-        loading={loading}
-        dataSource={recieptData}
-        // pagination={false}
-      />
+           <div>
+            <Card title="" className="w-">
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-row gap-2 justify-between">
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Total Payment:</span>
+                    <span className="text-xs">
+                      {numeral(Number(paymentWithfs) + Number(paymentWithOutfs)).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Payment With fs.Number:</span>
+                    <span className="text-xs">
+                      {numeral(Number(paymentWithfs)).format("0,0.00")}
+                    </span>
+                  </div>
+                  <div className=" ">
+                    <span className="font-bold text-xs mr-2">Payment With Out fs.Number :</span>
+                    <span className="text-xs">
+                      {numeral(Number(paymentWithOutfs)).format("0,0.00")}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
   )
 }
 

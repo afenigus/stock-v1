@@ -15,6 +15,7 @@ import Payment from "./Payment";
 import PaymentEdit from "./PaymentEdit";
 import PaymentTemplates from "../../components/doctemplates/PaymentTemplates";
 import numeral from "numeral";
+import { Link } from "react-router-dom";
 const items = [
   {
     key: "edit",
@@ -111,7 +112,7 @@ const PaymentList = () => {
       render: (_, record) => {
         console.log("recod",record)
        return <p>
-        { numeral(Number(record?.remainingPayment) + record.paymentAmount).format("0,0.00") }
+        { numeral(Number(record?.remainingPayment) + Number(record.paymentAmount)).format("0,0.00") }
         </p>
       },
     },
@@ -240,6 +241,11 @@ const PaymentList = () => {
       <Button onClick={() => setPaymentAddView(true)} className="mb-4">
         Add Payment
       </Button>
+      <Link to="/payment/paymentReceipt">
+        <Button className="mb-4 ml-2">
+        Print Payment Receipt
+        </Button>
+      </Link>
       {role === "admin" && (
         <Button
           onClick={() => handleExport(storePayment)}
