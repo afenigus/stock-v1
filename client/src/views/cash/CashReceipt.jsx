@@ -62,7 +62,7 @@ const CashReceipt = () => {
       key: "total",
       render: (_, record) =>
         numeral(
-          Number(record?.quantity * Number(record?.unitPrice)/1.15)
+          Number(record?.quantity) * Number(record?.unitPrice)/1.15
         ).format("0,0.00"),
     },
   ];

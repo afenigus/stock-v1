@@ -189,7 +189,7 @@ const CreditList = () => {
       {creditAddView && (
         <Modal
           title="Add Credit"
-           width={650}
+          width={650}
           footer={null}
           open={creditAddView}
           onCancel={() => setCreditAddView(false)}>

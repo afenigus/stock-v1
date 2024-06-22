@@ -48,7 +48,7 @@ WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
 
   `;
   const query6 = `
-SELECT sum(("unitPrice"*"quantity")*1.15) from "Credits"
+SELECT sum(("unitPrice"*"quantity")/1.15) from "Credits"
 WHERE ("fsNumber" = '' or  "fsNumber" is null) and date BETWEEN :from and  :to;
 
   `;

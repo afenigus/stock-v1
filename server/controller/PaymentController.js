@@ -91,8 +91,6 @@ console.log("|||||||",results)
     data: results,
   });
 
- 
-;
 };
 
 exports.getPayments = catchAsync(async (req, res) => {

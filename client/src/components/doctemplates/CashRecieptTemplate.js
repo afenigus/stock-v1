@@ -6,10 +6,10 @@ import numeral from "numeral";
 const CashRecieptTemplate = (cashData, checked) => {
   console.log(cashData, "recieved casaahajggfaysjgfjasgfjas");
   let subTotal = cashData
-    .map((item) => Number(item.unitPrice) * Number(item.quantity))
+    .map((item) => Number(item.unitPrice/1.15) * Number(item.quantity))
     .reduce((total, num) => num + total, 0);
-  let vat = numeral(Number(subTotal )* 0.15).format("0,0.00");
-  let grandTotal = numeral(Number(subTotal)*1.15).format("0,0.00");
+  let vat = Number(subTotal )* 0.15;
+  let grandTotal = Number(subTotal)*1.15;
   const cashSoldItemList =
     cashData.length !== 0
       ? cashData
@@ -22,7 +22,7 @@ const CashRecieptTemplate = (cashData, checked) => {
                 <td>${item?.Item?.name + " "+ item?.Item?.model}</td>
                 <td>${item?.Item?.uom}</td>
                 <td>${Number(item?.quantity).formatNum()}</td>
-                <td style="text-align: right;">${numeral(Number(item?.unitPrice)).format("0,0.00")}</td>
+                <td style="text-align: right;">${numeral(Number(item?.unitPrice)/1.15).format("0,0.00")}</td>
                 <td style="text-align: right;">${numeral(Number(item?.unitPrice * item?.quantity )/1.15).format("0,0.00")}</td>
             </tr>
 
