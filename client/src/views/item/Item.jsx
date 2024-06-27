@@ -56,8 +56,8 @@ const Item = ({ setItemAddView, storeItems, setStoreItems, searchData }) => {
             placeholder="Enter item name"
           />
         </Form.Item>
-        <Form.Item name="make" label="Make">
-          <Input type="text" placeholder="make" />
+        <Form.Item name="make" label="Item Code">
+          <Input type="text" placeholder="item code" />
         </Form.Item>
 
         <Form.Item

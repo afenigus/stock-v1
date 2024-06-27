@@ -12,6 +12,7 @@ import CreditReceipt from "./views/credit/CreditReceipt.jsx";
 import Payment from "./views/payment/PaymentList.jsx";
 import PaymentReceipt from "./views/payment/PaymentReceipt.jsx";
 import SaleSummary from "./views/summary/SaleSummary.jsx"
+import SummaryByItem from "./views/summary/SummaryByItem.jsx"
 import Contact from "./views/contact/Contact.jsx";
 import LoginPage from "./views/auth/Login.jsx";
 
@@ -123,10 +124,18 @@ function App() {
           }
         />
         <Route
-          path="/summary"
+          path="/saleSummary"
           element={
             <SideBar>
               <SaleSummary/>
+            </SideBar> 
+          }
+        />
+        <Route
+          path="/summaryByItem"
+          element={
+            <SideBar>
+              <SummaryByItem/>
             </SideBar> 
           }
         />

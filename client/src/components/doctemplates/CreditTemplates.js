@@ -14,8 +14,8 @@ const CreditTemplates = (data, fileName) => {
     "Crediter Name": data.firstName,
     "Item Name": data.name,
     "Quantity": data.quantity,
-    "Unit Price": numeral(data.unitPrice).format('0,0.00'),
-    "Total Cost": numeral(data.quantity*data.unitPrice).format('0,0.00'),
+    "Unit Price": Number(data.unitPrice),
+    "Total Cost": Number(data.quantity*data.unitPrice),
   }));
 
   return Export(formattedData, "Credit.xlsx");

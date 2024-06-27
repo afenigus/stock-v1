@@ -60,9 +60,9 @@ const ItemEdit = ({ itemID, setItemEditView, storeItems, setStoreItems }) => {
             </Form.Item>
             <Form.Item
               name="make"
-              label="Make"
+              label="Item Code"
              >
-              <Input type="text" placeholder="make" />
+              <Input type="text" placeholder="item code" />
             </Form.Item>
 
             <Form.Item

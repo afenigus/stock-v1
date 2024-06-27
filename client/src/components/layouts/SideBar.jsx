@@ -134,7 +134,11 @@ const SideBar = (props) => {
       getItem("Credit Receipt", "/credit/creditReceipt", <FileDoneOutlined />),
       getItem("Payment Receipt", "/payment/paymentReceipt", <FileDoneOutlined />),
     ]),
-    getItem("Sale Summary", "/summary", <AppstoreOutlined />),
+    role === "admin" && getItem("Summary", "/summary", <AppstoreOutlined />, [
+      getItem("Sale Summary", "/saleSummary", <AppstoreOutlined />),
+      getItem("By Item", "/summaryByItem", <AppstoreOutlined />)
+      
+    ]),
     getItem("Contact", "/contact", <ContactsOutlined />),
     role === "admin" && getItem("User", "/user", <UserOutlined />),
 

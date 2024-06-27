@@ -10,19 +10,22 @@ exports.getsales = catchAsync(async (req, res) => {
     return res.status(400).send("Invalid date format");
   }
   const query = `
-  SELECT
-  "referenceNumber","fsNumber",date,"fullName",SUM((quantity*"unitPrice")/1.15),sum(payment) as sum2
+  SELECT "referenceNumber","fsNumber",date,"fullName",concat(nam,'-',mod)as names,quantity,"unitPrice",SUM((quantity*"unitPrice")/1.15),sum(payment) as sum2
 FROM (
-  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice",(select 0) as payment FROM "Cash"
+  SELECT date, "referenceNumber","fsNumber",c."fullName",i."name" as nam,i."model" as mod,"Cash".quantity,"unitPrice",(select 0) as payment
+  FROM "Cash"
   join "Customers" as c on c.id = "Cash"."CustomerId"
+  join "Items" as i on i.id = "Cash"."ItemId"
 
   UNION ALL
-  SELECT date, "referenceNumber","fsNumber",c."fullName",quantity,"unitPrice",((quantity*"unitPrice")-credit2pay) as payment  FROM "Credits"
-  join "Customers" as c on c.id = "Credits"."CustomerId" 
+  SELECT date, "referenceNumber","fsNumber",c."fullName",i."name" as nam,i."model" as mod,"Credits".quantity,"unitPrice",(("Credits".quantity*"unitPrice")-credit2pay) as payment
+  FROM "Credits"
+  join "Customers" as c on c.id = "Credits"."CustomerId"
+  join "Items" as i on i.id = "Credits"."ItemId"
 
 ) AS combined
 WHERE date BETWEEN :from and  :to
-GROUP by "referenceNumber","fsNumber",date ,"fullName"
+GROUP by "referenceNumber","fsNumber",date ,"fullName",quantity,"unitPrice",names
 order by "referenceNumber";
 
   `;

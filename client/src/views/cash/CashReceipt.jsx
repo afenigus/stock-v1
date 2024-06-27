@@ -39,6 +39,12 @@ const CashReceipt = () => {
       render: (_, record) => record?.Item.name + " " + record?.Item.model,
     },
     {
+      title: "Item Code",
+      dataIndex: "make",
+      key: "item code",
+      render: (_, record) => record?.Item.make,
+    },
+    {
       title: "UOM",
       dataIndex: "uom",
       key: "uom",

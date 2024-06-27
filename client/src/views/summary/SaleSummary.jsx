@@ -206,8 +206,7 @@ const SaleSummary = () => {
         </Form>
 
         <div
-          className="bg-white flex flex-col rounde shadow-lg p-6 pt-0 
-        max-w-[50rem] mx-auto mt-1">
+          className="bg-white flex flex-col rounde shadow-lg p-6 pt-0 max-w-[53rem] mx-auto mt-1">
           <div>
             <button
               onClick={handlePrint}

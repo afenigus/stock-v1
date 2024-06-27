@@ -205,8 +205,7 @@ const Payment = ({
             </Form.Item>         
           </div>
         </div>
-        <div className="flex flex-wrap w-full boder-2 boder-red-700 justify-center borer borer-red-900">
-          <div className="w-full md:w-1/2  borer borer-purple-900">
+          <div className="w-full borer borer-purple-900">
             <Form.Item
               name="crediterreference"
               label="Crediter References"
@@ -244,15 +243,8 @@ const Payment = ({
               })}
              </Select>
             </Form.Item> 
-          </div>
-          <div className="w-full md:w-1/2  borer borer-purple-900">
-            <Form.Item
-              name="fsNumber"
-              label="F.S. Number"
-             >
-              <Input type="text" placeholder="f.s. number" />
-            </Form.Item>         
-          </div>
+          
+          
         </div>
           <p className="pl-4">
            remaining Amount:
@@ -274,7 +266,12 @@ const Payment = ({
             </Form.Item>
           </div>
           <div className="w-full md:w-1/2  borer borer-purple-900">
-                      
+            <Form.Item
+              name="fsNumber"
+              label="F.S. Number"
+             >
+              <Input type="text" placeholder="f.s. number" />
+            </Form.Item>          
           </div>
         </div> 
         

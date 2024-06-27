@@ -20,6 +20,7 @@ const CashRecieptTemplate = (cashData, checked) => {
             <tr class="data">
                 <td>${index + 1}</td>
                 <td>${item?.Item?.name + " "+ item?.Item?.model}</td>
+                <td>${item?.Item?.make}</td>
                 <td>${item?.Item?.uom}</td>
                 <td>${Number(item?.quantity).formatNum()}</td>
                 <td style="text-align: right;">${numeral(Number(item?.unitPrice)/1.15).format("0,0.00")}</td>
@@ -215,6 +216,7 @@ const CashRecieptTemplate = (cashData, checked) => {
           <th>No</th>
        
             <th>Item Name</th>
+            <th>Item Code</th>
             <th>UOM</th>
             <th>Quantity</th>
             <th>Unit Price</th>

@@ -180,7 +180,7 @@ const PaymentList = () => {
         <Modal
           title="Add Payment"
           footer={null}
-          width={560}
+          width={500}
           open={paymentAddView}
           onCancel={() => setPaymentAddView(false)}>
           <Payment

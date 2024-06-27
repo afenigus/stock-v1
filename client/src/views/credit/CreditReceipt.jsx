@@ -33,10 +33,16 @@ const [form] = useForm();
       render: (text, record, index) => index + 1,
     },
     {
-      title: "Item name",
+      title: "Item Name",
       dataIndex: "name",
       key: "Names",
       render: (_, record) => record?.Item.name + " " + record?.Item.model,
+    },
+    {
+      title: "Item Code",
+      dataIndex: "make",
+      key: "item code",
+      render: (_, record) => record?.Item.make,
     },
     {
       title: "UOM",

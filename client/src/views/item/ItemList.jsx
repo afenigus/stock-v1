@@ -80,9 +80,9 @@ const ItemList = () => {
       key: "Names",
     },
     {
-      title: "Make",
+      title: "Item Code",
       dataIndex: "make",
-      key: "Makes",
+      key: "Item Code",
     },
     {
       title: "Model",
