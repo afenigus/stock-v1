@@ -5,7 +5,8 @@ const handleErrorResponse = (errorMessage) => {
   message.error(errorMessage);
 }
 const api = axios.create({
-  baseURL: "http://192.168.1.9:8000/",
+  // baseURL: "http://192.168.1.4:8000/",
+  baseURL: "https://server.7xprintingsupply.com",
 })
 
 api.interceptors.response.use(

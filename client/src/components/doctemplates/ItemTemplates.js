@@ -13,8 +13,8 @@ const ItemTemplates = (data, fileName) => {
     model: data.model,
     make: data.make,
     quantity: data.quantity,
-    "createdAt": data.createdAt.slice(0, 10).split("-").reverse().join("/"),
-    "updatedAt": data.updatedAt.slice(0, 10).split("-").reverse().join("/"),
+    // "createdAt": data.createdAt.slice(0, 10).split("-").reverse().join("/"),
+    // "updatedAt": data.updatedAt.slice(0, 10).split("-").reverse().join("/"),
   }));
 
   return Export(formattedData, "Items.xlsx");
